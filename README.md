@@ -198,6 +198,7 @@ When the screen changes, the flow changes, and the video is regenerated.
 
 [Pipeline](recipe/help-center.md#2-the-pipeline) · [Tested written steps](recipe/help-center.md#3-the-written-step-by-step-is-tested) ·
 [Tools to compare](recipe/help-center.md#5-tools-to-compare) · [E2E at scale](recipe/e2e-at-scale.md) ·
+[Impact map: run only what changed](recipe/e2e-at-scale.md#7-impact-map-run-only-what-the-change-touches) ·
 [Flaky flows and fixes](recipe/e2e-at-scale.md#4-flakiness-causes-we-hit-and-the-fix)
 
 ### Release day, in an order that breaks nothing
@@ -220,9 +221,9 @@ tests, and store builds checked for production keys before they go up as drafts.
 | --- | --- |
 | [SKILL.md](SKILL.md) | The orchestrator the agent follows (stages, gates, golden rules) |
 | [recipe/](recipe/00-map.md) | The stages, 00 to 15, plus subscriptions (paywall, price, offers, churn), performance (budgets, checklist, tools), store listing, measurement (crashes, analytics, attribution), observability, E2E at scale, help center, CI security, release day, services catalog, libraries and automation by API |
-| [templates/](templates/) | Superprompt, interview, app profile, PRD, decisions and backlog, screen spec, event plan, accounts, briefing, journal, release checklist |
+| [templates/](templates/) | Superprompt, interview, app profile, PRD, decisions and backlog, screen spec, event plan, accounts, briefing, journal, release checklist, impact map |
 | [agents/](agents/) | Subagents: `screen-checker`, `store-reviewer`, `explorer-tester` |
-| [tools/](tools/) | `new-app-docs.sh`, `contrast.py`, `ota-or-build.sh`, `js-only-check.mjs`, `check-secrets.sh`, `store-listing/`, `explorer/` |
+| [tools/](tools/) | `new-app-docs.sh`, `contrast.py`, `ota-or-build.sh`, `js-only-check.mjs`, `impact-map.mjs`, `check-secrets.sh`, `store-listing/`, `explorer/` |
 | [LESSONS.md](LESSONS.md) | More than 110 real traps, by topic, with the fix |
 | [OTHER-STACKS.md](OTHER-STACKS.md) | What carries over to Flutter, native or Supabase, and what changes |
 | [DESIGN.md](DESIGN.md) | Why the recipe is shaped this way |

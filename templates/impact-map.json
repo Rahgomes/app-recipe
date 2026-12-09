@@ -1,0 +1,41 @@
+{
+  "_read": "Impact map for tools/impact-map.mjs. Each area links the files that make it up to the E2E flows that cover it and the help videos that show it. A new screen or a new flow joins an area in the same commit; `--check` in pre-commit blocks it otherwise. Rules: recipe/e2e-at-scale.md.",
+  "flowsDir": "apps/mobile/.maestro",
+  "flowPattern": "^[a-z]+\\d.*\\.yaml$",
+  "helpDir": "apps/site/content/help",
+  "baseTag": "android-build-*",
+  "appRoots": ["apps/mobile/src/", "packages/shared/src/", "functions/src/"],
+  "screens": ["apps/mobile/src/app/**/*.tsx"],
+  "webOnly": ["apps/site/**"],
+  "runCommand": "gh workflow run e2e.yml --ref main -f flows=\"{flows}\"",
+  "batch": 3,
+  "broadAreas": 3,
+  "broadLines": 400,
+  "smoke": ["r01-sign-up.yaml", "r02-book-appointment.yaml", "r03-receive-payment.yaml", "r11-public-page.yaml", "r17-plans.yaml"],
+  "core": [
+    "apps/mobile/src/app/_layout.tsx",
+    "apps/mobile/src/ui/**",
+    "apps/mobile/src/platform/**",
+    "apps/mobile/src/data/**",
+    "packages/shared/src/model/**",
+    "firestore.rules"
+  ],
+  "noE2E": ["packages/shared/src/telemetry/**", "packages/shared/src/legal/**", "apps/**/*.css"],
+  "areas": {
+    "sign up and onboarding": {
+      "files": ["apps/mobile/src/app/(auth)/**", "apps/mobile/src/app/(onboarding)/**", "apps/mobile/src/features/auth/**"],
+      "flows": ["r01-sign-up.yaml"],
+      "help": ["first-steps"]
+    },
+    "booking": {
+      "files": ["apps/mobile/src/app/(app)/appointment/**", "apps/mobile/src/features/appointment/**", "functions/src/appointments/**"],
+      "flows": ["r02-book-appointment.yaml", "r05-reschedule.yaml"],
+      "help": ["book-appointment", "reschedule"]
+    },
+    "payments": {
+      "files": ["apps/mobile/src/features/payments/**", "apps/mobile/src/app/(app)/to-receive.tsx"],
+      "flows": ["r03-receive-payment.yaml"],
+      "help": ["receive-payment"]
+    }
+  }
+}

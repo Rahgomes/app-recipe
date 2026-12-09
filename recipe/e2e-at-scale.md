@@ -2,8 +2,8 @@
 
 **Goal:** every journey of the app (and of its web pages) has an E2E flow, they run on a budget,
 and a red run says something about the app, not about the emulator.
-**Gate:** the regression runs green in batches before every build, and the nightly smoke set is
-green on the main branch.
+**Gate:** the regression runs green in batches before every build, and the flows the impact map
+asks for are green before each over-the-air update.
 
 Stage 10 covers the layers. This chapter is about the day you have 50 flows instead of 5: data,
 accounts, batching, flakiness and cost. Checked in December 2026.
@@ -41,10 +41,12 @@ analytics and billing can exclude them by domain.
 | Upload screenshots, video, the command log and logcat as artifacts | A red run must be diagnosable without rerunning |
 | Retry a failed flow once, in the same job | Separates a flake from a bug; a flow that needs the retry twice in a week gets fixed |
 
-**Nightly: a smoke set, not the regression.** Eight or so critical journeys (login, the main
-action, payment, the public page, a purchase screen, admin) run at night on the main branch, only
-if main changed. The full regression runs in batches before each build. A nightly that runs all
-flows at once overruns its timeout and fails for reasons that are not bugs.
+**On demand, not by the clock.** When the main branch changes rarely (a planned release, an
+occasional over-the-air fix), a nightly run repeats what already passed before the release and
+burns CI minutes. Run what the change touches, chosen by the impact map (section 7), and the full
+regression in batches only before a store build. If you do keep a nightly, make it a smoke set of
+about eight critical journeys that runs only when main changed: all flows at once overrun the
+timeout and fail for reasons that are not bugs.
 
 ## 4. Flakiness: causes we hit and the fix
 
@@ -86,12 +88,52 @@ flow or a named exception.
 | Appium | Cross-platform, many languages | Slow and verbose for an indie team |
 | Playwright | Web pages and the web build of the app, axe, video, clock control | Strict mode, a stopped clock freezes axe |
 
+## 7. Impact map: run only what the change touches
+
+An urgent over-the-air fix cannot wait an hour for the whole suite, and a change to one screen does
+not need 50 flows. Keep a map in the repo that links files to flows and help videos, and let a
+script read the diff.
+
+| Map entry | Holds |
+| --- | --- |
+| Area | A name ("booking"), the file globs that make it up (screens, feature folder, domain rules, backend functions), its flows (main flow first) and its help videos |
+| Core | Files every screen depends on (root layout, UI kit, data layer, platform wrappers, database rules): touching them pulls the smoke set |
+| No E2E | Telemetry, legal text, styles of the website: change them without native flows |
+| Web only | Website pages: the web E2E suite covers them, not the native flows |
+
+`tools/impact-map.mjs --map <map.json> [ref]` (template `templates/impact-map.json`) answers:
+
+| Output | Use it for |
+| --- | --- |
+| **Targeted** or **broad** | Broad when core changed, 3 or more areas, or 400+ lines: area flows + smoke set |
+| **Minimum** | One flow per area touched (plus 3 smoke flows when core changed): the urgent fix path, minutes instead of an hour |
+| **Full** | Every flow of the areas touched: before a normal release of that area |
+| **Run commands** | Ready `workflow_dispatch` calls in batches of 3 |
+| **Help videos to review** | Areas whose screens changed: redo the video if the steps changed (`recipe/help-center.md`) |
+| **Not in the map** | App files with no area: add them before trusting the answer |
+
+When it is worth it, and when it is not:
+
+- **Worth it** from about 15 flows, or as soon as over-the-air fixes happen with real users.
+- **Not worth it** with a handful of flows: just run them all.
+- **Skip E2E** when the map says nothing native changed (tests, docs, website only): unit tests and
+  the web suite are enough.
+- The agent runs the map after every batch and before every over-the-air update, shows the minimum
+  and full lists and the videos, and the person decides what to run. The agent never triggers paid
+  CI runs on its own.
+
+Keeping it honest: `--check` in pre-commit fails when a flow is in no area, a screen file has no
+area, a path matches nothing, or a flow or video in the map does not exist. A new screen therefore
+cannot leave the radar of tests and help videos. Wire it into the over-the-air guard too, so every
+`--check` of `tools/ota-or-build.sh` also prints the impact.
+
 ## Where it fits in the recipe
 
 | Stage | Work |
 | --- | --- |
 | 8 | CI job with the flows input, APK cache and artifacts |
 | 9 | Base seed and test accounts with the first two journeys |
-| 10 | One flow per journey the batch touched; coverage table updated |
+| 10 | One flow per journey the batch touched, added to an area of the impact map; coverage table updated |
 | 14 | Full regression in batches before the build that goes to review |
-| 15 | Nightly smoke on main; flakes logged with their fix |
+| 12 | Impact map before every over-the-air update: minimum flows for urgent fixes |
+| 15 | Flows chosen by the impact map, on demand; flakes logged with their fix |

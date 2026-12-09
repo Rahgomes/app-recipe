@@ -93,6 +93,8 @@ Details are in the indicated stage.
 - Test enshrined the bug → an old test does not prove the behavior is correct. (10)
 - Generated file validated only by its own parser → open it in a real reader (spreadsheet, rendered PDF). (10)
 - 50 E2E flows in one CI job ended in `DeviceServerDied` cascades → batches of about 3 flows, nightly runs only a smoke set. (10)
+- Nightly E2E repeated what passed before the release and could not fit all flows in its timeout → on demand, flows chosen by an impact map. (10, 12)
+- An urgent over-the-air fix waited an hour for the whole suite → the impact map's minimum list: one flow per area touched. (12)
 - `hideKeyboard` closed a sheet on Android → it sends "back" when the keyboard is already closed; hide it only right after typing. (10)
 - Flow passed on the video profile and failed on the small default screen → `scrollUntilVisible` with `centerElement` before every tap below the fold. (10)
 - Help video showed "client test-A1" → realistic names from a per-flow seed; test codes never on screen. (10)

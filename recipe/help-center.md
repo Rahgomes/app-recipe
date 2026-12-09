@@ -89,8 +89,9 @@ code (the same list the site renders). Anything else is rejected, so nobody can 
 
 ## 6. Cost and when to regenerate
 
-- Regenerate a journey when its flow or any screen in it changes: the flow is the trigger. Keep a
-  list of journey to flow, so the batch that touches a screen knows which videos to redo.
+- Regenerate a journey when its flow or any screen in it changes: the flow is the trigger. The
+  impact map (`recipe/e2e-at-scale.md`, section 7) lists the videos whose screens changed, so the
+  batch that touches a screen knows which videos to redo.
 - Run the recording flows in small batches (about 3 per CI run) with the video profile; heavier
   batches crash emulators (see `recipe/e2e-at-scale.md`).
 - TTS for a whole help center is usually a few dollars; the real cost is CI minutes. Do not record

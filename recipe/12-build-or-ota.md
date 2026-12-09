@@ -47,6 +47,7 @@ The script should also check that the exported bundle has the correct environmen
 | Android and iOS built from different commits | `TAG_PREFIX="android-build ios-build"`: the guard checks against each store's last build |
 | A new package that is **pure JavaScript** (an analytics SDK, a date library) | `JS_ONLY_PKG=<name>`: accepted only if that package line is the single native-looking change and `tools/js-only-check.mjs` proves neither it nor what it loads ships native code. Anything else still needs a build |
 | A risky update you want to rehearse | `DRY_RUN=1`: exports and checks the bundle, publishes nothing |
+| Which E2E flows the update needs | The impact map (`recipe/e2e-at-scale.md`, section 7): minimum flows for an urgent fix, full list otherwise |
 
 `js-only-check.mjs` follows only what the app loads (from the package entry, through relative
 requires) and accepts a module outside the binary only inside `try`, the way SDKs load optional

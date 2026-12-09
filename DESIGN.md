@@ -77,13 +77,14 @@ write a briefing that costs another agent less to execute.
 
 ### 5.5 Templates
 Superprompt, interview, profile, PRD, decisions and backlog, screen spec, accounts and access,
-briefing, journal, event plan, release checklist.
+briefing, journal, event plan, release checklist, impact map.
 
 ### 5.6 Tools
 - `contrast.py`: WCAG contrast ratio between color pairs.
 - `ota-or-build.sh`: compares changes since the last build (one or more store tags) and says
   whether they can go OTA; `DRY_RUN=1` rehearses without publishing.
 - `js-only-check.mjs`: proves a newly added package ships no native code, so it can go OTA.
+- `impact-map.mjs`: from the diff, which E2E flows to run (minimum and full) and which help videos to redo.
 - `store-listing/`: store screenshots (App Store and Google Play) generated from real app screenshots.
 - `explorer/`: personas and the driver used by the `explorer-tester` subagent.
 - `check-secrets.sh`: scans the kit (or your project) before sharing.
