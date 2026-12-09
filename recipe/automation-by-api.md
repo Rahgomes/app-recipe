@@ -56,3 +56,16 @@ logs, journals or messages. Secret pasted into chat by mistake: revoke it and ge
   with a v2 secret key with write permission. v1 is for subscribers (query, grant
   promotional entitlement), not the catalog.
 - A new Play service account can take up to a day to work with the API.
+- RevenueCat: after creating store products, list each package of the current offering and check it
+  has a product for **every** store app; a package without the App Store product leaves the iPhone
+  paywall empty.
+
+## Release automations worth scripting
+
+| Task | API | Note |
+| --- | --- | --- |
+| Upload an AAB as a draft to internal and closed tracks | Google Play Developer API: `edits` → `bundles` upload → `tracks` (status `draft`) → `commit` | If the commit asks for it, use `changesNotSentForReview=true`; sending for review stays with the owner |
+| Find the App Store app id and build status | App Store Connect API (`apps?filter[bundleId]=`, `builds`) with a JWT from the .p8 key | The numeric app id goes into the "rate us" and update links |
+| Submit iOS builds to TestFlight without prompts | `eas submit` with an App Store Connect API key saved in EAS, or `ascApiKeyPath`, `ascApiKeyId`, `ascApiKeyIssuerId` in the submit profile | A key path in `eas.json` must point outside the repo; never commit it |
+| Back up the database before a release | Firestore `exportDocuments` to a bucket of the same project | Record the operation name and the document count (`recipe/release-day.md`) |
+| Set build variables per environment | `eas env:create --environment production --visibility sensitive` | Values come from your secrets file inside the command, never typed in chat |

@@ -42,6 +42,17 @@ tools/ota-or-build.sh --check     # OK for OTA, or BUILD REQUIRED with the list
 The script should also check that the exported bundle has the correct environment settings
 (e.g. the production OAuth client ID) before publishing.
 
+| Situation | How |
+| --- | --- |
+| Android and iOS built from different commits | `TAG_PREFIX="android-build ios-build"`: the guard checks against each store's last build |
+| A new package that is **pure JavaScript** (an analytics SDK, a date library) | `JS_ONLY_PKG=<name>`: accepted only if that package line is the single native-looking change and `tools/js-only-check.mjs` proves neither it nor what it loads ships native code. Anything else still needs a build |
+| A risky update you want to rehearse | `DRY_RUN=1`: exports and checks the bundle, publishes nothing |
+
+`js-only-check.mjs` follows only what the app loads (from the package entry, through relative
+requires) and accepts a module outside the binary only inside `try`, the way SDKs load optional
+peers. A package with an `android/` or `ios/` folder, a podspec or an Expo module config is refused.
+Test it on a package you know is native before trusting it.
+
 ## In practice
 
 - Do not generate builds "just in case". The first sets up the foundation; from then on, use OTA until

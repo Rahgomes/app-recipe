@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Help videos from E2E runs</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{position:relative;width:1600px;height:900px;overflow:hidden;font-family:Manrope,"DejaVu Sans",sans-serif;font-weight:500;color:#eef1ff;background:radial-gradient(1000px 650px at 8% 0%,#24306b 0%,transparent 65%),radial-gradient(900px 580px at 100% 100%,#3a1f5c 0%,transparent 65%),#0b1020}
+.stage{position:absolute;inset:0}
+header{position:absolute;left:80px;top:40px}
+.eyebrow{font-size:16px;letter-spacing:2px;font-weight:800;color:#aab3d6;margin-bottom:12px}
+h1{font-size:45px;line-height:1.15;letter-spacing:-1.5px;font-weight:800}
+h1 span{background:linear-gradient(90deg,#7cf0c4,#7aa8ff,#d38bff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.subtitle{font-size:22px;color:#aab3d6;margin-top:12px}
+.glass{position:absolute;border:1px solid #ffffff26;border-radius:24px;background:linear-gradient(145deg,#ffffff0c,#ffffff03);box-shadow:0 16px 32px #00000033}
+.number{display:grid;place-items:center;width:31px;height:31px;border-radius:50%;border:1px solid #a993ff80;background:#a993ff19;color:#c5b2ff;font-size:15px;font-weight:800;flex-shrink:0}
+.label{position:absolute;display:flex;align-items:center;gap:12px;font-size:20px;font-weight:800}
+.flow{left:80px;top:268px;width:420px;height:520px;padding:22px 0}
+.line{position:relative;height:46px;display:flex;align-items:center;padding:0 26px;font:17px ui-monospace,"DejaVu Sans Mono",monospace;color:#8f99bd;white-space:nowrap}
+.line b{color:#7aa8ff;font-weight:700;margin-right:10px}
+.line .str{color:#ffd36b}
+.line.shot b{color:#d38bff}
+.line .flash{position:absolute;right:20px;width:52px;height:30px;border-radius:7px;border:1px solid #d38bff;background:#d38bff22;opacity:0}
+.pipe{left:560px;top:268px;width:340px;height:520px}
+.chip{position:absolute;left:30px;width:280px;height:66px;border:1px solid #ffffff1f;border-radius:16px;background:#ffffff05;display:flex;align-items:center;gap:14px;padding:0 18px}
+.chip i{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#ffffff0a;font-style:normal;font-size:18px}
+.chip strong{font-size:19px;font-weight:800}
+.chip small{display:block;font-size:14px;color:#aab3d6;font-weight:600;margin-top:2px}
+.wires{position:absolute;inset:0;width:1600px;height:900px;pointer-events:none}
+.wire{fill:none;stroke:#596584;stroke-width:2;stroke-dasharray:5 7}
+.page{left:960px;top:268px;width:560px;height:520px;overflow:hidden;opacity:0}
+.bar{height:40px;border-bottom:1px solid #ffffff1a;display:flex;align-items:center;gap:8px;padding:0 18px}
+.bar i{width:11px;height:11px;border-radius:50%;background:#ffffff26}
+.url{margin-left:14px;font:15px ui-monospace,"DejaVu Sans Mono",monospace;color:#aab3d6}
+.video{position:absolute;left:22px;top:60px;width:300px;height:300px;border-radius:16px;background:#060a16;border:1px solid #ffffff1a;overflow:hidden}
+.mini{position:absolute;left:92px;top:14px;width:116px;height:236px;border:2px solid #8792b7;border-radius:18px;background:linear-gradient(155deg,#243350,#141d32);padding:16px 9px}
+.mini .t{font-size:11px;font-weight:800;margin-bottom:8px}
+.mini .r{height:22px;border-radius:6px;background:#ffffff0d;margin-bottom:6px;font-size:9px;display:flex;align-items:center;padding:0 7px;color:#cfd6f5}
+.mini .btn{height:24px;border-radius:7px;background:#7cf0c4;color:#0b1020;font-size:10px;font-weight:800;display:grid;place-items:center;margin-top:8px}
+.screen{position:absolute;inset:16px 9px;opacity:0}
+.tap{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%;border:2px solid #ffd36b;opacity:0}
+.cap{position:absolute;left:14px;right:14px;bottom:44px;padding:7px 10px;border-radius:8px;background:#000000b0;font-size:14px;line-height:1.35;text-align:center;opacity:0}
+.prog{position:absolute;left:14px;right:14px;bottom:18px;height:6px;border-radius:4px;background:#ffffff1a}
+.prog div{height:100%;width:0;border-radius:4px;background:#7cf0c4}
+.ticks{position:absolute;left:14px;right:14px;bottom:16px;height:10px}
+.ticks i{position:absolute;top:0;width:2px;height:10px;background:#eef1ff88}
+.steps{position:absolute;left:342px;top:60px;width:196px;display:flex;flex-direction:column;gap:10px}
+.steps h3{font-size:16px;font-weight:800;color:#aab3d6;letter-spacing:1px}
+.step{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid #ffffff14;border-radius:12px;font-size:14px;line-height:1.35;color:#cfd6f5}
+.step .n{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#ffffff12;font-size:12px;font-weight:800;flex-shrink:0}
+.thumbs{position:absolute;left:22px;top:378px;display:flex;gap:12px}
+.thumb{width:92px;height:62px;border-radius:10px;border:1px solid #ffffff22;background:linear-gradient(155deg,#2b3b5c,#141d32);opacity:0;position:relative;overflow:hidden}
+.thumb::after{content:"";position:absolute;left:30px;top:8px;width:32px;height:46px;border-radius:6px;border:1.5px solid #8792b7}
+.vtt{position:absolute;left:340px;top:380px;width:198px;height:60px;border:1px dashed #7aa8ff66;border-radius:10px;font:12px ui-monospace,"DejaVu Sans Mono",monospace;color:#aab3d6;padding:8px 10px;line-height:1.5;opacity:0}
+.test{position:absolute;left:22px;top:462px;height:38px;padding:0 16px;border-radius:999px;background:#7cf0c4;color:#0b1020;display:flex;align-items:center;font-size:16px;font-weight:800;opacity:0}
+.caption{position:absolute;right:80px;top:850px;font-size:16px;color:#aab3d6}
+.comet{position:absolute;left:0;top:0;width:12px;height:12px;margin:-6px;border-radius:50%;background:#eef1ff;box-shadow:0 0 10px #7cf0c4,0 0 23px 5px #7cf0c4;opacity:0}
+</style>
+</head>
+<body>
+<main class="stage">
+ <header><p class="eyebrow">APP RECIPE / HELP CENTER</p><h1>Help videos that <span>never go stale</span></h1><p class="subtitle">The E2E flow that tests a journey also records, narrates and publishes it.</p></header>
+ <div class="label" style="left:80px;top:222px"><span class="number">01</span>The E2E flow</div>
+ <div class="label" style="left:590px;top:222px"><span class="number">02</span>The pipeline</div>
+ <div class="label" style="left:960px;top:222px"><span class="number">03</span>The help page</div>
+ <section class="glass flow">
+  <div class="line"><b>-</b>launchApp</div>
+  <div class="line"><b>-</b>startRecording: <span class="str">&nbsp;book-visit</span></div>
+  <div class="line"><b>-</b>tapOn: <span class="str">&nbsp;"New visit"</span></div>
+  <div class="line shot"><b>-</b>takeScreenshot: step-1<span class="flash"></span></div>
+  <div class="line"><b>-</b>tapOn: <span class="str">&nbsp;"Ana Souza"</span></div>
+  <div class="line shot"><b>-</b>takeScreenshot: step-2<span class="flash"></span></div>
+  <div class="line"><b>-</b>tapOn: <span class="str">&nbsp;"Confirm"</span></div>
+  <div class="line shot"><b>-</b>takeScreenshot: step-3<span class="flash"></span></div>
+  <div class="line"><b>-</b>stopRecording</div>
+ </section>
+ <svg class="wires" viewBox="0 0 1600 900" aria-hidden="true"><path class="wire" id="w1" d="M500 528H560"/><path class="wire" id="w2" d="M900 528H960"/></svg>
+ <section class="glass pipe">
+  <div class="chip" style="top:28px"><i>●</i><div><strong>Record</strong><small>video + screenshots + log</small></div></div>
+  <div class="chip" style="top:124px"><i>⏱</i><div><strong>Time</strong><small>each step starts at its shot</small></div></div>
+  <div class="chip" style="top:220px"><i>♪</i><div><strong>Voice</strong><small>one TTS clip per step</small></div></div>
+  <div class="chip" style="top:316px"><i>✂</i><div><strong>Assemble</strong><small>captions + thumbnails</small></div></div>
+  <div class="chip" style="top:412px"><i>✓</i><div><strong>Check</strong><small>no test data on screen</small></div></div>
+ </section>
+ <section class="glass page">
+  <div class="bar"><i></i><i></i><i></i><span class="url">/help/book-visit</span></div>
+  <div class="video">
+   <div class="mini">
+    <div class="screen" id="s1"><p class="t">Today</p><div class="r">09:00 · free</div><div class="r">10:30 · Leo M.</div><div class="r">14:00 · free</div><div class="btn">New visit</div></div>
+    <div class="screen" id="s2"><p class="t">Choose client</p><div class="r">Bruno Lima</div><div class="r" style="background:#7cf0c433">Ana Souza</div><div class="r">Carla Dias</div><div class="r">Davi Rocha</div></div>
+    <div class="screen" id="s3"><p class="t">Visit booked</p><div class="r">Ana Souza</div><div class="r">Thu · 14:00</div><div class="btn" style="background:#a993ff">Booked ✓</div></div>
+   </div>
+   <i class="tap"></i>
+   <p class="cap"></p>
+   <div class="prog"><div></div></div>
+   <div class="ticks"><i style="left:33%"></i><i style="left:66%"></i></div>
+  </div>
+  <div class="steps"><h3>STEP BY STEP</h3>
+   <div class="step"><span class="n">1</span>Tap New visit on the day</div>
+   <div class="step"><span class="n">2</span>Pick the client from your list</div>
+   <div class="step"><span class="n">3</span>Confirm; the reminder goes out</div>
+  </div>
+  <div class="thumbs"><div class="thumb"></div><div class="thumb"></div><div class="thumb"></div></div>
+  <div class="vtt">00:00.0 → 00:04.2<br>Tap New visit…</div>
+  <div class="test">✓ 3 written steps = 3 video steps</div>
+ </section>
+ <p class="caption">Illustrative journey · recipe/help-center.md</p>
+ <i class="comet" aria-hidden="true"></i>
+</main>
+<script>
+window.DURATION = 16;
+const clamp = v => Math.max(0, Math.min(1, v));
+const smooth = v => { const x = clamp(v); return x * x * (3 - 2 * x); };
+const pulse = (t, a, d) => smooth((t - a) / .15) * (1 - smooth((t - a - d) / .25));
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const lines = $$('.line'), chips = $$('.chip'), steps = $$('.step'), thumbs = $$('.thumb');
+const screens = [$('#s1'), $('#s2'), $('#s3')];
+const says = ['Tap New visit on the day you want.', 'Pick the client from your list.', 'Confirm. The reminder goes out by itself.'];
+const taps = [[150, 210], [150, 134], [150, 192]];
+function tint(hex, a) { const c = [1, 3, 5].map(o => parseInt(hex.slice(o, o + 2), 16)); return `rgba(${c.join(',')},${clamp(a)})`; }
+window.renderAt = function renderAt(tSeconds) {
+  if (!Number.isFinite(tSeconds)) throw new TypeError('Time must be finite');
+  const clock = ((tSeconds % window.DURATION) + window.DURATION) % window.DURATION;
+  const reset = clamp((clock - 14) / 2);
+  const t = reset >= .5 ? 0 : Math.min(clock, 14);
+  $('.stage').style.opacity = reset < .5 ? 1 - smooth(reset * 2) : smooth((reset - .5) * 2);
+  // 01: the flow runs line by line.
+  lines.forEach((line, i) => {
+    const at = .4 + i * .45;
+    const on = pulse(t, at, .35);
+    const done = smooth((t - at) / .2);
+    const color = line.classList.contains('shot') ? '#d38bff' : '#7cf0c4';
+    line.style.background = tint(color, .14 * on);
+    line.style.boxShadow = `inset 3px 0 0 ${tint(color, on)}`;
+    line.style.color = done > 0 ? (on > .2 ? '#eef1ff' : '#c4cbe6') : '#8f99bd';
+    const flash = line.querySelector('.flash');
+    if (flash) flash.style.opacity = smooth((t - at - .1) / .2) * (1 - .6 * smooth((t - at - .6) / .4));
+  });
+  const recording = t > .85 && t < 4.4;
+  $('#w1').style.stroke = t > 4.4 && t < 5 ? tint('#7cf0c4', .9) : '#596584';
+  // 02: pipeline stages light in order.
+  chips.forEach((chip, i) => {
+    const at = 4.8 + i * .55;
+    const on = smooth((t - at) / .25);
+    const color = i === 4 ? '#7cf0c4' : ['#7aa8ff', '#6fd3ff', '#d38bff', '#ffb36b'][i];
+    chip.style.borderColor = tint(color, .12 + .7 * on);
+    chip.style.background = tint(color, .03 + .09 * on);
+    chip.style.boxShadow = `0 0 ${24 * pulse(t, at, .3)}px ${tint(color, .35)}`;
+    chip.querySelector('i').style.color = on > .5 ? color : '#6d779b';
+    chip.querySelector('i').style.background = tint(color, .06 + .16 * on);
+  });
+  const comet = $('.comet');
+  const cp = clamp((t - 4.7) / 2.9);
+  comet.style.opacity = t > 4.7 && t < 7.6 ? .9 : 0;
+  comet.style.transform = `translate(${574}px,${300 + cp * 440}px)`;
+  $('#w2').style.stroke = t > 7.6 && t < 8.3 ? tint('#7cf0c4', .9) : '#596584';
+  // 03: the page appears, thumbnails and captions land, then the video plays.
+  const page = smooth((t - 7.7) / .5);
+  $('.page').style.opacity = page;
+  $('.page').style.transform = `translateY(${14 * (1 - page)}px)`;
+  thumbs.forEach((th, i) => { th.style.opacity = smooth((t - 8.2 - i * .18) / .25); });
+  $('.vtt').style.opacity = smooth((t - 8.7) / .3);
+  const play = clamp((t - 9.1) / 3.6);
+  $('.prog div').style.width = `${play * 100}%`;
+  const idx = play <= 0 ? -1 : Math.min(2, Math.floor(play * 3));
+  screens.forEach((s, i) => { s.style.opacity = i === Math.max(0, idx) ? 1 : 0; });
+  steps.forEach((st, i) => {
+    const on = i === idx ? 1 : 0;
+    st.style.borderColor = on ? '#7cf0c4' : '#ffffff14';
+    st.style.background = on ? '#7cf0c414' : 'transparent';
+    st.style.color = on ? '#eef1ff' : '#cfd6f5';
+    st.querySelector('.n').style.background = on ? '#7cf0c4' : '#ffffff12';
+    st.querySelector('.n').style.color = on ? '#0b1020' : '#eef1ff';
+  });
+  thumbs.forEach((th, i) => { th.style.borderColor = i === idx ? '#7cf0c4' : '#ffffff22'; });
+  const local = play * 3 - Math.max(0, idx);
+  $('.cap').textContent = idx >= 0 ? says[idx] : '';
+  $('.cap').style.opacity = idx >= 0 && play < 1 ? smooth(local / .12) : 0;
+  const tap = $('.tap');
+  const tp = idx >= 0 && play < 1 ? smooth((local - .45) / .1) * (1 - smooth((local - .7) / .15)) : 0;
+  tap.style.opacity = tp;
+  if (idx >= 0) tap.style.transform = `translate(${taps[idx][0]}px,${taps[idx][1]}px) scale(${1 + .4 * (1 - tp)})`;
+  const test = smooth((t - 12.9) / .35);
+  $('.test').style.opacity = test;
+  $('.test').style.transform = `scale(${.92 + .08 * test})`;
+  document.body.dataset.rec = recording ? '1' : '0';
+};
+window.renderAt(0);
+</script>
+</body>
+</html>

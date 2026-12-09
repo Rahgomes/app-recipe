@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Release day</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{position:relative;width:1600px;height:900px;overflow:hidden;font-family:Manrope,"DejaVu Sans",sans-serif;font-weight:500;color:#eef1ff;background:radial-gradient(1000px 650px at 8% 0%,#24306b 0%,transparent 65%),radial-gradient(900px 580px at 100% 100%,#3a1f5c 0%,transparent 65%),#0b1020}
+.stage{position:absolute;inset:0}
+header{position:absolute;left:80px;top:40px}
+.eyebrow{font-size:16px;letter-spacing:2px;font-weight:800;color:#aab3d6;margin-bottom:12px}
+h1{font-size:45px;line-height:1.15;letter-spacing:-1.5px;font-weight:800}
+h1 span{background:linear-gradient(90deg,#7cf0c4,#7aa8ff,#d38bff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.subtitle{font-size:22px;color:#aab3d6;margin-top:12px}
+.glass{position:absolute;border:1px solid #ffffff26;border-radius:24px;background:linear-gradient(145deg,#ffffff0c,#ffffff03);box-shadow:0 16px 32px #00000033}
+.number{display:grid;place-items:center;width:31px;height:31px;border-radius:50%;border:1px solid #a993ff80;background:#a993ff19;color:#c5b2ff;font-size:15px;font-weight:800;flex-shrink:0}
+.label{position:absolute;display:flex;align-items:center;gap:12px;font-size:20px;font-weight:800}
+.before{left:80px;top:268px;width:400px;height:520px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.check{height:76px;border:1px solid #ffffff14;border-radius:16px;display:flex;align-items:center;gap:14px;padding:0 16px}
+.box{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;border:2px solid #596584;font-size:17px;font-weight:800;color:transparent;flex-shrink:0}
+.check strong{display:block;font-size:18px;font-weight:800}
+.check small{display:block;font-size:14px;color:#aab3d6;font-weight:600;margin-top:3px}
+.check .val{margin-left:auto;white-space:nowrap;font:700 15px ui-monospace,"DejaVu Sans Mono",monospace;color:#7cf0c4;opacity:0}
+.deploy{left:540px;top:268px;width:440px;height:520px;padding:22px}
+.layer{position:relative;height:66px;margin-bottom:12px;border:1px solid #ffffff14;border-radius:14px;display:flex;align-items:center;padding:0 18px;gap:14px;overflow:hidden}
+.layer .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--c);opacity:.14}
+.layer .idx{position:relative;font:800 15px ui-monospace,"DejaVu Sans Mono",monospace;color:#8f99bd}
+.layer strong{position:relative;font-size:19px;font-weight:800}
+.layer small{position:relative;margin-left:auto;font-size:14px;color:#aab3d6;font-weight:600}
+.layer .ok{position:relative;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#7cf0c4;color:#0b1020;font-size:14px;font-weight:800;opacity:0}
+.retry{position:absolute;left:150px;top:20px;height:26px;padding:0 10px;border-radius:999px;background:#2c2416;border:1px solid #ffb36b;color:#ffb36b;font-size:13px;font-weight:800;display:flex;align-items:center;opacity:0}
+.after{left:1040px;top:268px;width:480px;height:520px;padding:22px}
+.after h3{font-size:15px;letter-spacing:1.5px;font-weight:800;color:#aab3d6;margin-bottom:12px}
+.routes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px}
+.route{height:40px;border:1px solid #ffffff14;border-radius:10px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font:15px ui-monospace,"DejaVu Sans Mono",monospace;color:#cfd6f5}
+.route b{font-weight:800;opacity:0}
+.build{position:relative;height:96px;border:1px solid #ffffff1f;border-radius:16px;margin-bottom:12px;padding:14px 16px;opacity:0}
+.build strong{font-size:19px;font-weight:800}
+.build p{font-size:14px;color:#aab3d6;margin-top:4px;font-weight:600}
+.keys{position:absolute;right:14px;top:14px;display:flex;gap:6px}
+.key{height:26px;padding:0 9px;border-radius:8px;font:700 12px ui-monospace,"DejaVu Sans Mono",monospace;display:flex;align-items:center;opacity:0}
+.key.good{background:#7cf0c41f;color:#7cf0c4;border:1px solid #7cf0c466}
+.key.bad{background:#ff7a8a14;color:#ff7a8a;border:1px solid #ff7a8a55;text-decoration:line-through}
+.tag{position:absolute;right:14px;bottom:12px;font:700 13px ui-monospace,"DejaVu Sans Mono",monospace;color:#d38bff;opacity:0}
+.parity{height:42px;border-radius:999px;background:#7cf0c4;color:#0b1020;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:800;opacity:0}
+.wires{position:absolute;inset:0;width:1600px;height:900px;pointer-events:none}
+.wire{fill:none;stroke:#596584;stroke-width:2;stroke-dasharray:5 7}
+.caption{position:absolute;right:80px;top:850px;font-size:16px;color:#aab3d6}
+</style>
+</head>
+<body>
+<main class="stage">
+ <header><p class="eyebrow">APP RECIPE / RELEASE DAY</p><h1>Dev to production, <span>nothing breaks</span></h1><p class="subtitle">Checks first, layers in order, builds verified before they go up.</p></header>
+ <div class="label" style="left:80px;top:222px"><span class="number">01</span>Before</div>
+ <div class="label" style="left:540px;top:222px"><span class="number">02</span>Deploy order</div>
+ <div class="label" style="left:1040px;top:222px"><span class="number">03</span>Smoke and builds</div>
+ <svg class="wires" viewBox="0 0 1600 900" aria-hidden="true"><path class="wire" id="w1" d="M480 528H540"/><path class="wire" id="w2" d="M980 528H1040"/></svg>
+ <section class="glass before">
+  <div class="check"><span class="box">✓</span><div><strong>Inventory</strong><small>dev compared with prod</small></div><span class="val">8 areas</span></div>
+  <div class="check"><span class="box">✓</span><div><strong>Old app vs new rules</strong><small>installed app keeps working</small></div><span class="val">214/214</span></div>
+  <div class="check"><span class="box">✓</span><div><strong>Full suite + CI security</strong><small>unit · rules · E2E · scans</small></div><span class="val">green</span></div>
+  <div class="check"><span class="box">✓</span><div><strong>Backup export</strong><small>before any deploy</small></div><span class="val">1,240 docs</span></div>
+  <div class="check"><span class="box">✓</span><div><strong>Rollback tag</strong><small>where main was</small></div><span class="val">pre-release</span></div>
+ </section>
+ <section class="glass deploy">
+  <div class="layer" style="--c:#7aa8ff"><i class="fill"></i><span class="idx">1</span><strong>Indexes</strong><small>build first</small><span class="ok">✓</span></div>
+  <div class="layer" style="--c:#6fd3ff"><i class="fill"></i><span class="idx">2</span><strong>Rules</strong><small>proven compatible</small><span class="ok">✓</span></div>
+  <div class="layer" style="--c:#a993ff"><i class="fill"></i><span class="idx">3</span><strong>Remote Config</strong><small>diffed first</small><span class="ok">✓</span></div>
+  <div class="layer" style="--c:#d38bff"><i class="fill"></i><span class="idx">4</span><strong>Secrets</strong><small>before functions</small><span class="ok">✓</span></div>
+  <div class="layer" style="--c:#ffb36b"><i class="fill"></i><span class="idx">5</span><strong>Functions</strong><small>count = dev</small><span class="ok">✓</span><span class="retry">429 · retrying</span></div>
+  <div class="layer" style="--c:#7cf0c4"><i class="fill"></i><span class="idx">6</span><strong>Site</strong><small>build checked</small><span class="ok">✓</span></div>
+ </section>
+ <section class="glass after">
+  <h3>SMOKE TEST</h3>
+  <div class="routes">
+   <div class="route">/ <b>200</b></div><div class="route">/help <b>200</b></div>
+   <div class="route">/pricing <b>200</b></div><div class="route">/nope <b>404</b></div>
+   <div class="route">/api/book <b>405</b></div><div class="route">login <b>ok</b></div>
+  </div>
+  <h3>STORE BUILDS</h3>
+  <div class="build"><strong>Android 2.1.0 (31)</strong><p>draft · internal + closed</p><div class="keys"><span class="key good">prod keys</span><span class="key bad">dev</span></div><span class="tag">android-build-31</span></div>
+  <div class="build"><strong>iOS 2.1.0 (12)</strong><p>TestFlight</p><div class="keys"><span class="key good">prod keys</span><span class="key bad">dev</span></div><span class="tag">ios-build-12</span></div>
+  <div class="parity">dev = main · same commit</div>
+ </section>
+ <p class="caption">Illustrative numbers · recipe/release-day.md</p>
+</main>
+<script>
+window.DURATION = 16;
+const clamp = v => Math.max(0, Math.min(1, v));
+const smooth = v => { const x = clamp(v); return x * x * (3 - 2 * x); };
+const pulse = (t, a, d) => smooth((t - a) / .15) * (1 - smooth((t - a - d) / .25));
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const checks = $$('.check'), layers = $$('.layer'), routes = $$('.route'), builds = $$('.build');
+function tint(hex, a) { const c = [1, 3, 5].map(o => parseInt(hex.slice(o, o + 2), 16)); return `rgba(${c.join(',')},${clamp(a)})`; }
+const layerStart = [4.1, 4.75, 5.4, 6.05, 6.7, 8.05];
+const layerLen = [.55, .55, .55, .55, 1.25, .6];
+window.renderAt = function renderAt(tSeconds) {
+  if (!Number.isFinite(tSeconds)) throw new TypeError('Time must be finite');
+  const clock = ((tSeconds % window.DURATION) + window.DURATION) % window.DURATION;
+  const reset = clamp((clock - 14) / 2);
+  const t = reset >= .5 ? 0 : Math.min(clock, 14);
+  $('.stage').style.opacity = reset < .5 ? 1 - smooth(reset * 2) : smooth((reset - .5) * 2);
+  checks.forEach((c, i) => {
+    const at = .4 + i * .65;
+    const on = smooth((t - at) / .25);
+    const box = c.querySelector('.box');
+    box.style.borderColor = on > .5 ? '#7cf0c4' : '#596584';
+    box.style.background = tint('#7cf0c4', on);
+    box.style.color = on > .5 ? '#0b1020' : 'transparent';
+    c.style.borderColor = tint('#7cf0c4', .08 + .35 * pulse(t, at, .3));
+    c.querySelector('.val').style.opacity = smooth((t - at - .1) / .25);
+  });
+  $('#w1').style.stroke = t > 3.7 && t < 4.3 ? tint('#7cf0c4', .9) : '#596584';
+  layers.forEach((l, i) => {
+    const p = clamp((t - layerStart[i]) / layerLen[i]);
+    const c = getComputedStyle(l).getPropertyValue('--c').trim();
+    // Functions hit a quota error halfway; the CLI retries and finishes.
+    const shown = i === 4 ? (p < .4 ? p : p < .7 ? .4 : .4 + (p - .7) * 2) : p;
+    l.querySelector('.fill').style.width = `${shown * 100}%`;
+    const done = p >= 1;
+    l.style.borderColor = done ? tint(c, .55) : p > 0 ? tint(c, .35) : '#ffffff14';
+    l.style.boxShadow = p > 0 && !done ? `0 0 22px ${tint(c, .25)}` : 'none';
+    l.querySelector('.idx').style.color = p > 0 ? c : '#8f99bd';
+    const ok = l.querySelector('.ok');
+    ok.style.opacity = smooth((t - layerStart[i] - layerLen[i]) / .2);
+    ok.style.transform = `scale(${.6 + .4 * ok.style.opacity})`;
+  });
+  const r = $('.retry');
+  const ra = t - (layerStart[4] + .45);
+  r.style.opacity = smooth(ra / .12) * (1 - smooth((ra - .45) / .2));
+  $('#w2').style.stroke = t > 8.6 && t < 9.2 ? tint('#7cf0c4', .9) : '#596584';
+  routes.forEach((rt, i) => {
+    const at = 8.9 + i * .18;
+    const on = smooth((t - at) / .2);
+    const b = rt.querySelector('b');
+    const color = b.textContent === '200' || b.textContent === 'ok' ? '#7cf0c4' : '#7aa8ff';
+    b.style.opacity = on;
+    b.style.color = color;
+    rt.style.borderColor = tint(color, .08 + .4 * on);
+  });
+  builds.forEach((bd, i) => {
+    const at = 10.3 + i * .9;
+    const on = smooth((t - at) / .35);
+    bd.style.opacity = on;
+    bd.style.transform = `translateY(${10 * (1 - on)}px)`;
+    const keys = bd.querySelectorAll('.key');
+    keys[0].style.opacity = smooth((t - at - .35) / .2);
+    keys[1].style.opacity = smooth((t - at - .5) / .2);
+    bd.querySelector('.tag').style.opacity = smooth((t - at - .7) / .2);
+    bd.style.borderColor = tint('#7cf0c4', .12 + .4 * smooth((t - at - .35) / .2));
+  });
+  const parity = smooth((t - 12.4) / .35);
+  $('.parity').style.opacity = parity;
+  $('.parity').style.transform = `scale(${.92 + .08 * parity})`;
+};
+window.renderAt(0);
+</script>
+</body>
+</html>

@@ -80,6 +80,21 @@ For a routine or work app with a free plan:
 - SDK behind a port (`AdsPort`), empty web version; check that the SDK is not in the web
   bundle.
 
+Setup items that are easy to forget (checked December 2026):
+
+| Item | Where | Who |
+| --- | --- | --- |
+| **Consent message** (UMP) for EEA, UK and Switzerland, plus the US states message if you serve there | AdMob → Privacy and messaging; the SDK shows it, but only after the message exists and is published | Owner in the console |
+| **Privacy options entry point** in settings, so people can change their consent later | App (call the SDK's privacy options form) | Agent |
+| **`app-ads.txt`** at the root of the developer website listed in both stores, with your publisher id line | Site | Agent; the owner sets the website in the store listing |
+| **SKAdNetwork identifiers** in the iOS `Info.plist` (Google's list, about 50 ids) | `react-native-google-mobile-ads` plugin option `skAdNetworkItems` | Agent |
+| **ATT prompt** only if you show personalized ads on iOS; otherwise request non-personalized ads | App | Agent, decision as a D## |
+| Separate ad units per placement and per plan state (free, trial, courtesy) | AdMob, ids in the build environment | Agent |
+
+**RevenueCat check per platform**: every package in the current offering has a product for **each**
+store. A package with only the Play product shows an empty paywall on iPhone. Check it by API
+(`recipe/automation-by-api.md`) after creating products, and again before the first iOS review.
+
 ## Rough calculations
 
 | Item | How to estimate |

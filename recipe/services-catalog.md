@@ -19,20 +19,23 @@ Prices and free plans change: check the official page that day.
 | Ads | AdMob (`react-native-google-mobile-ads`) | AppLovin MAX, Unity Ads (mediation) | Ad revenue is significant and you want mediation |
 | Ad consent | Google UMP (comes with AdMob) | Certified third-party CMP | |
 | Crashes | Crashlytics | Sentry (errors + performance + source map) | Wants performance tracing and server errors in one place |
-| Product metrics | Firebase Analytics | PostHog, Amplitude, Mixpanel | Detailed funnels and retention; PostHog has a generous free plan |
+| Traces and monitoring | OpenTelemetry to a collector (`recipe/observability.md`) | SigNoz (self-hosted), Grafana Cloud, Sentry, Honeycomb | Already paying for one of them; no server to run a collector |
+| Product metrics | Firebase Analytics | PostHog, Amplitude, Mixpanel, Aptabase | Detailed funnels, retention, replay; PostHog has a generous free plan and a spending cap (`recipe/analytics.md`) |
 | Push notifications | `expo-notifications` + FCM/APNs | OneSignal, Notifee (advanced local) | Campaigns and segmentation without code: OneSignal |
 | Local notifications | `expo-notifications` | Notifee | Advanced Android channels and actions |
 | Feature flags and config | Firebase Remote Config | PostHog flags, Statsig | Already using PostHog |
 | Backend protection | App Check (Play Integrity / App Attest) | | Required with Firebase |
 | Native E2E | Maestro (local and in CI) | Maestro Cloud, Detox | No machine with KVM: Maestro Cloud |
 | Web E2E and accessibility | Playwright + axe | | |
+| Help videos | E2E recordings + TTS + ffmpeg (`recipe/help-center.md`) | Screen recordings by hand, Loom, Arcade | No E2E yet; a single onboarding video |
+| Text to speech | OpenAI TTS | ElevenLabs, Google Cloud TTS, Azure Speech | Voice quality in your language; license for commercial use |
 | CI | GitHub Actions | EAS Workflows, Azure DevOps, GitLab CI | Code hosted elsewhere |
 | Preview by link | EAS Hosting | Firebase Hosting (channel), Vercel, Netlify | Project already there |
 | Testers outside the store | Play internal track | Firebase App Distribution, TestFlight (iOS) | Tester without a Google account on the list |
 | Site and legal pages | Statically exported Next on Firebase Hosting | Astro, Framer, Carrd | No developer: Framer or Carrd |
-| Transactional email | Function with Brevo, Resend or SendGrid | Firebase "Trigger Email" extension | On the day sending starts: SPF, DKIM and DMARC on the sender domain (rule in rah-ecosystem), otherwise it goes to spam |
+| Transactional email | Function with Brevo, Resend or SendGrid | Firebase "Trigger Email" extension | On the day sending starts: SPF, DKIM and DMARC on the sender domain, otherwise it goes to spam |
 | Dependency updates | Dependabot (patch only, weekly) | Renovate (groups by Expo SDK) | Large monorepo |
-| Code security | gitleaks + osv-scanner in CI | Snyk, Socket | |
+| Code security | gitleaks + osv-scanner in CI (`recipe/ci-security.md`) | Snyk, Socket | Supply chain alerts on install (Socket) |
 | Store review | `expo-store-review` | | Ask after a success, never on first use |
 | Mandatory update | Remote Config with minimum version | Android in-app updates | |
 | Icons | Expo library (`@expo/vector-icons`) or custom SVG | Lucide | |
@@ -50,6 +53,7 @@ official ones:
 | RevenueCat | Products, entitlements, offerings |
 | GitHub | PRs, Actions, issues |
 | Context7 | Current library documentation |
+| PostHog | Funnels, events, flags and errors queried in plain language |
 
 MCP with write credentials has real power: use a service account with minimum roles and a dev
 environment first.

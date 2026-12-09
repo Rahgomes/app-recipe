@@ -27,7 +27,7 @@ download.
 - **Small context.** The agent reads only the file for the current stage, never the whole recipe.
 - **You stay the owner.** The agent does the technical work; you decide, pay and sign. Secrets never
   pass through the chat.
-- **Real traps included.** About 80 lessons learned, each with its fix (`LESSONS.md`).
+- **Real traps included.** More than 110 lessons learned, each with its fix (`LESSONS.md`).
 
 ## The journey
 
@@ -183,17 +183,47 @@ path to take, then publishes over the air when it is safe.
 ![The guard: a JS-only commit goes over the air; a commit touching package.json and app.config.ts needs a new build](docs/images/ota.gif)
 
 Rules and the runtime version policy: [recipe/12-build-or-ota.md](recipe/12-build-or-ota.md).
+It also checks each store's last build separately, lets a proven pure-JS package (an analytics SDK)
+go over the air with [tools/js-only-check.mjs](tools/js-only-check.mjs), and rehearses with `DRY_RUN=1`.
+
+## Shipping with confidence
+
+### Help videos that never go stale
+
+The E2E flow that tests a journey also records it. Cut at each step, narrated, captioned and
+published as a help page, with a written step by step that a test keeps in sync with the video.
+When the screen changes, the flow changes, and the video is regenerated.
+
+![Help center: an E2E flow records the journey, steps are cut and narrated, captions and thumbnails are generated and a help page is published](docs/images/help-center.gif)
+
+[Pipeline](recipe/help-center.md#2-the-pipeline) · [Tested written steps](recipe/help-center.md#3-the-written-step-by-step-is-tested) ·
+[Tools to compare](recipe/help-center.md#5-tools-to-compare) · [E2E at scale](recipe/e2e-at-scale.md) ·
+[Flaky flows and fixes](recipe/e2e-at-scale.md#4-flakiness-causes-we-hit-and-the-fix)
+
+### Release day, in an order that breaks nothing
+
+A long-lived dev branch goes to production in one planned move: inventory, compatibility with the
+app people already have, backup, then indexes, rules, config, secrets, functions and site, smoke
+tests, and store builds checked for production keys before they go up as drafts.
+
+![Release day: checks pass, then backend layers deploy in order, smoke tests turn green and store builds go up as drafts](docs/images/release.gif)
+
+[Inventory](recipe/release-day.md#1-inventory-before-touching-anything) ·
+[Old app compatibility](recipe/release-day.md#2-compatibility-with-the-app-people-already-have) ·
+[Deploy order](recipe/release-day.md#5-deploy-order) · [Rollback](recipe/release-day.md#rollback) ·
+[Checklist](templates/release-checklist.md) · [Observability](recipe/observability.md) ·
+[CI security](recipe/ci-security.md)
 
 ## What is inside
 
 | Path | What it has |
 | --- | --- |
 | [SKILL.md](SKILL.md) | The orchestrator the agent follows (stages, gates, golden rules) |
-| [recipe/](recipe/00-map.md) | The stages, 00 to 15, plus subscriptions (paywall, price, offers, churn), performance (budgets, checklist, tools), store listing, measurement (crashes, analytics, attribution), services catalog, libraries and automation by API |
-| [templates/](templates/) | Superprompt, interview, app profile, PRD, decisions and backlog, screen spec, event plan, accounts, briefing, journal |
+| [recipe/](recipe/00-map.md) | The stages, 00 to 15, plus subscriptions (paywall, price, offers, churn), performance (budgets, checklist, tools), store listing, measurement (crashes, analytics, attribution), observability, E2E at scale, help center, CI security, release day, services catalog, libraries and automation by API |
+| [templates/](templates/) | Superprompt, interview, app profile, PRD, decisions and backlog, screen spec, event plan, accounts, briefing, journal, release checklist |
 | [agents/](agents/) | Subagents: `screen-checker`, `store-reviewer`, `explorer-tester` |
-| [tools/](tools/) | `new-app-docs.sh`, `contrast.py`, `ota-or-build.sh`, `check-secrets.sh`, `store-listing/`, `explorer/` |
-| [LESSONS.md](LESSONS.md) | About 80 real traps, by topic, with the fix |
+| [tools/](tools/) | `new-app-docs.sh`, `contrast.py`, `ota-or-build.sh`, `js-only-check.mjs`, `check-secrets.sh`, `store-listing/`, `explorer/` |
+| [LESSONS.md](LESSONS.md) | More than 110 real traps, by topic, with the fix |
 | [OTHER-STACKS.md](OTHER-STACKS.md) | What carries over to Flutter, native or Supabase, and what changes |
 | [DESIGN.md](DESIGN.md) | Why the recipe is shaped this way |
 

@@ -30,24 +30,26 @@ on and off (tracks in `recipe/00-map.md`).
 
 ## 2. Stages
 
+Files in **Read** are in `recipe/`.
+
 | # | Stage | Read | Gate |
 | --- | --- | --- | --- |
-| 0 | Audit (existing app) | `recipe/00-map.md` | Matrix done; harden or rewrite |
-| 1 | Idea and superprompt | `recipe/01-idea-and-superprompt.md` | Person approved |
-| 2 | PRDs, journeys, screens | `recipe/02-prds-journeys-screens.md` | Each J## lists S##; every S## in a J## |
-| 3 | Technical review | `recipe/03-technical-review.md` | Conflicts became D##; store rules and free tiers checked that day |
-| 4 | Name and brand | `recipe/04-name-and-brand.md` | Domain free; kit by script; contrast measured |
-| 5 | Design system | `recipe/05-design-system.md` | Tokens = prompt-base; contrast in a test |
-| 6 | Screens | `recipe/06-screens.md` | References approved by the person; flow map |
-| 7 | Accounts and infra | `recipe/07-accounts-and-infra.md`; `recipe/automation-by-api.md` | Accounts live; secrets outside the repo |
-| 8 | Technical foundation | `recipe/08-technical-foundation.md`; libs in `recipe/libraries.md`; services in `recipe/services-catalog.md`; speed in `recipe/performance.md` | CI green; deny-all rules; dev build with EAS Update |
-| 9 | Vertical slice and batches | `recipe/09-building-in-batches.md` | 2 journeys with green E2E; then batch by batch |
-| 10 | Tests | `recipe/10-testing-and-quality.md` (+ exploratory, by persona) | Layers green on what the batch touched |
-| 11 | Seeing the app (support) | `recipe/11-seeing-the-app.md` | |
-| 12 | Build or OTA (support) | `recipe/12-build-or-ota.md` | |
-| 13 | Monetization | `recipe/13-monetization.md`; model and churn: `recipe/subscriptions.md` | Test purchase and test ad working |
-| 14 | Stores | `recipe/14-stores.md`; listing and ASO in `recipe/store-listing.md` | Closed test done; review approved |
-| 15 | After launch | `recipe/15-after-launch.md`; measuring: `recipe/analytics.md` | Crashes, flags, minimum version, staged rollout; conversion measured |
+| 0 | Audit (existing app) | `00-map.md` | Matrix done; harden or rewrite |
+| 1 | Idea and superprompt | `01-idea-and-superprompt.md` | Person approved |
+| 2 | PRDs, journeys, screens | `02-prds-journeys-screens.md` | Each J## lists S##; every S## in a J## |
+| 3 | Technical review | `03-technical-review.md` | Conflicts became D##; store rules and free tiers checked that day |
+| 4 | Name and brand | `04-name-and-brand.md` | Domain free; kit by script; contrast measured |
+| 5 | Design system | `05-design-system.md` | Tokens = prompt-base; contrast in a test |
+| 6 | Screens | `06-screens.md` | References approved by the person; flow map |
+| 7 | Accounts and infra | `07-accounts-and-infra.md`; `automation-by-api.md` | Accounts live; secrets outside the repo |
+| 8 | Technical foundation | `08-technical-foundation.md`; libs `libraries.md`; services `services-catalog.md`; speed `performance.md`; monitoring `observability.md`; CI checks `ci-security.md` | CI green; deny-all rules; dev build with EAS Update |
+| 9 | Vertical slice and batches | `09-building-in-batches.md` | 2 journeys with green E2E; then batch by batch |
+| 10 | Tests | `10-testing-and-quality.md` (+ personas); many flows `e2e-at-scale.md`; help videos `help-center.md` | Layers green on what the batch touched |
+| 11 | Seeing the app (support) | `11-seeing-the-app.md` | |
+| 12 | Build or OTA (support) | `12-build-or-ota.md` | Guard ran; each store build tagged |
+| 13 | Monetization | `13-monetization.md`; model and churn `subscriptions.md` | Test purchase and test ad working |
+| 14 | Stores | `14-stores.md`; listing `store-listing.md`; dev to prod `release-day.md` | Closed test done; review approved |
+| 15 | After launch | `15-after-launch.md`; measuring `analytics.md` | Crashes, flags, minimum version, staged rollout; conversion measured |
 
 Order: 1 → 2 → 3 → (4, 5) → 6 → 7 → 8 → 9 → 10 → 13 → 14 → 15; 7 can run alongside 6. The
 **closed test** (14) starts as soon as the vertical slice produces a stable build: it is the
@@ -82,7 +84,7 @@ what the recipe has not tested.
 
 ## 5. Subagents (if installed)
 
-`screen-checker` (image or screenshot vs spec, or store screenshots: APPROVE/BLOCK),
+`screen-checker` (screen or store screenshot vs spec: APPROVE/BLOCK),
 `store-reviewer` (before each store submission) and `explorer-tester` (uses the app as a persona
 and reports). Definitions in `agents/`.
 

@@ -129,15 +129,38 @@ Google Analytics for Firebase is free, needs a dev build (not Expo Go), and conn
 Remote Config, A/B Testing, audiences for messaging and the raw-event BigQuery export. Start there.
 
 Add a product analytics tool when GA4 funnels and retention reports stop answering questions,
-or you need session replay. Free tiers checked in November 2026:
+or you need session replay. Free tiers checked in November and December 2026:
 
-| Tool | Free tier | Expo |
-| --- | --- | --- |
-| PostHog | Generous; also self-hosted | `posthog-react-native` with Expo packages only; replay needs an extra plugin |
-| Amplitude | 2M events/month, 10K replays | SDK for React Native |
-| Mixpanel | 1M events/month, 10K replays, funnels and retention | SDK for React Native |
+| Tool | Free tier | Expo | Pick it when |
+| --- | --- | --- | --- |
+| PostHog | 1M events/month, replays, flags and surveys; also self-hosted | `posthog-react-native` with Expo packages only; replay needs an extra plugin | You want funnels, replay, flags and SQL in one place, with a hard spending limit |
+| Amplitude | 2M events/month, 10K replays | SDK for React Native | Product teams already used to it; strong cohorts |
+| Mixpanel | 1M events/month, 10K replays, funnels and retention | SDK for React Native | Simple funnel and retention reports, quick to learn |
+| Aptabase, TelemetryDeck | Small free tiers, privacy first | SDKs for React Native | You want counts without personal data and almost no consent work |
 
 Fan out from the same `track()`; do not instrument screens twice.
+
+### A clean PostHog setup
+
+- **Load the SDK only when a key exists**: require it lazily inside the analytics port on the first
+  event. Dev and test builds have no key, so they send nothing and do not even load the library.
+- **One project per environment** (dev and prod), each with its own key; the build environment
+  decides which key goes in.
+- **Region chosen once** (US or EU) at project creation; it cannot move later. Pick it by where your
+  users are and what your privacy policy says.
+- **Billing limit at the free tier** (US$0 cap per product) until you decide to pay: an event storm
+  then stops recording instead of charging.
+- **Test traffic out**: identify test, E2E and store review accounts by their e-mail domain or a
+  `is_test` person property and exclude them with an internal and test users filter. Never call
+  `identify` with an e-mail; use the account id.
+- **Same event names as the plan** (`templates/event-plan.md`); screen views come from the router,
+  not by hand.
+- **Opt-out is a decision, not a default**: if you keep analytics on for everyone, collect only usage
+  events (no content, no personal data), state it in the privacy policy with its legal basis, and
+  offer a contact to object; if your audience or region requires consent, ask before the first
+  event. Record the choice as a D##.
+- **MCP**: PostHog has an MCP server; with a personal key (read scopes) the agent can answer "where
+  do people drop?" without you opening the dashboard.
 
 ## Experiments
 

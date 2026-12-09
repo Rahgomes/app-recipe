@@ -67,7 +67,9 @@ on and off. Avoids running the whole recipe for an offline timer without an acco
 
 ### 5.3 Recipe in 16 stages (00 to 15)
 Each has: goal, who does it (person vs agent), steps, artifact, gate, pitfalls and linked
-lessons. Support stages (seeing the app, build or OTA) are consulted repeatedly.
+lessons. Support stages (seeing the app, build or OTA) are consulted repeatedly. Topic chapters
+(performance, analytics, subscriptions, observability, E2E at scale, help center, CI security,
+release day, store listing, services, automation by API) are linked from the stage that needs them.
 
 ### 5.4 Working modes
 Role split by agent combination, how to produce screens without an image generator and how to
@@ -75,11 +77,15 @@ write a briefing that costs another agent less to execute.
 
 ### 5.5 Templates
 Superprompt, interview, profile, PRD, decisions and backlog, screen spec, accounts and access,
-briefing, journal.
+briefing, journal, event plan, release checklist.
 
 ### 5.6 Tools
 - `contrast.py`: WCAG contrast ratio between color pairs.
-- `ota-or-build.sh`: compares changes since the last build and says whether they can go OTA.
+- `ota-or-build.sh`: compares changes since the last build (one or more store tags) and says
+  whether they can go OTA; `DRY_RUN=1` rehearses without publishing.
+- `js-only-check.mjs`: proves a newly added package ships no native code, so it can go OTA.
+- `store-listing/`: store screenshots (App Store and Google Play) generated from real app screenshots.
+- `explorer/`: personas and the driver used by the `explorer-tester` subagent.
 - `check-secrets.sh`: scans the kit (or your project) before sharing.
 - `new-app-docs.sh`: creates the app's `docs/` folder with the templates.
 - The repo is the source for sharing; local notes live in an untracked `LOCAL.md`.
@@ -90,6 +96,7 @@ briefing, journal.
 | --- | --- | --- |
 | **Skill** `SKILL.md` (the entire folder) | Orchestrates: identifies the starting point, profile and stage; loads only the current stage's file | The process is a conversation with the person (interview, approval). A skill runs in the main context, where the conversation happens. Claude Code and Codex read the `SKILL.md` format |
 | **Subagent** `screen-checker` | Compares an app screenshot with the reference image and returns APPROVE/BLOCK | Bounded task, clear input and output, uses context for images: better isolated |
+| **Subagent** `explorer-tester` | Uses the app as a persona (older reader, hurried, offline...) without a script and reports findings with screenshots | Long exploratory session full of screenshots: kept out of the main context |
 | **Subagent** `store-reviewer` | Before store submission: package permissions, Data Safety vs SDKs, legal text vs code, listing | Long, mechanical checklist without conversation: ideal for a separate context |
 | Recipe files | Knowledge by stage | Loaded on demand: the agent does not read 16 files at once. `SKILL.md` under 6,000 characters and description under 350, to fit any agent's skill index |
 | `LOCAL.md` (optional, personal) | Conventions of the user's environment | The recipe stays generic and the same for everyone; your details (vault, tools, agents) live in a single file that takes precedence and is not shared |
@@ -120,7 +127,7 @@ Details and alternatives in `recipe/08-technical-foundation.md` and `OTHER-STACK
 
 | Version | Content |
 | --- | --- |
-| 1.0 | This version: recipe, templates, modes, lessons, skill and 2 subagents |
+| 1.0 | This version: recipe, templates, modes, lessons, skill and 3 subagents |
 | 1.1 | Starter project (Expo + Firebase monorepo with CI, deny-all rules, basic UI kit) to clone |
 | 1.2 | iOS track written from an app published on the App Store (currently partly based on documentation) |
 | 1.3 | Flutter guide tested on a real app, if the case comes up |

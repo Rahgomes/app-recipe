@@ -92,6 +92,13 @@ Details are in the indicated stage.
 - Jumping layout looked "unstable under load" → icon in a box matching its size. (05, 10)
 - Test enshrined the bug → an old test does not prove the behavior is correct. (10)
 - Generated file validated only by its own parser → open it in a real reader (spreadsheet, rendered PDF). (10)
+- 50 E2E flows in one CI job ended in `DeviceServerDied` cascades → batches of about 3 flows, nightly runs only a smoke set. (10)
+- `hideKeyboard` closed a sheet on Android → it sends "back" when the keyboard is already closed; hide it only right after typing. (10)
+- Flow passed on the video profile and failed on the small default screen → `scrollUntilVisible` with `centerElement` before every tap below the fold. (10)
+- Help video showed "client test-A1" → realistic names from a per-flow seed; test codes never on screen. (10)
+- Written help drifted from the video → a test that the number of written steps equals the number of video steps. (10)
+- Same link in the list and the side menu failed in Playwright strict mode → scope to a region or `.first()` with a comment. (10)
+- axe timed out on a page with video → longer timeout for that test, not for the suite. (10)
 
 ## Device and build (stages 11 and 12)
 
@@ -103,6 +110,9 @@ Details are in the indicated stage.
 - Button disappeared on short phones → main action pinned to the footer; check at 375×667. (05)
 - Expo Go stopped working with a native module → development build. (11)
 - Preview port already used by another app and screenshot captured the wrong app → check port and title. (00)
+- A pure-JS analytics SDK blocked an OTA update because package.json changed → accept one named package after proving it loads no native code (`tools/js-only-check.mjs`). (12)
+- A rehearsal flag was ignored on one track and the update went out → every publishing path checks the dry-run flag. (12)
+- A crash at startup never reached the crash reporter → boot guard, safe mode after repeated failed boots, native exit reasons on the next launch. (15)
 
 ## Accounts and stores (stages 7, 13, 14)
 
@@ -118,3 +128,11 @@ Details are in the indicated stage.
 - RevenueCat wizard created a generic entitlement → check against the plans decision. (13)
 - Apple test purchase did not appear → paid apps agreement (bank, tax, W-8BEN) active first. (13)
 - Prod Remote Config never published → switches at defaults; publish. (07)
+- RevenueCat offering had only Play products → empty paywall on iPhone; check every package has a product per store. (13)
+- AdMob showed no consent form → the UMP message has to be created and published in the console first. (13)
+- Release deployed functions before creating their new secret → the deploy refused; create secrets before functions. (14)
+- New rules could have broken the installed app → run the old app's rules tests against the new rules before deploying. (14)
+- Site build check failed on `myapp-dev://` in the bundle → search for the dev project id as a config value, not as a bare word. (14)
+- Lighthouse on shared CI runners swung from 0.57 to 0.86 → performance as a warning in CI, measured for real with PageSpeed. (15)
+- Dependency scanner turned red with no change in the repo → triage: what ships, same-major override, or ignore with reason and expiry. (15)
+- A secret scanner flagged test UUIDs → fingerprints in `.gitleaksignore` with a reason, reviewed by the owner; never relax rules globally. (08)

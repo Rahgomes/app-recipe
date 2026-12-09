@@ -86,11 +86,17 @@ Precautions: test account and data (screenshots go to the AI model you use); nev
 database; token cost grows with personas x actions (start with 3 personas and 30 actions). This does
 not replace testing with real people in the closed test.
 
+## At scale, and as help videos
+
+With dozens of flows: seeds per flow, accounts per plan, batches of about 3, a flake table and a
+nightly smoke set (`recipe/e2e-at-scale.md`). The same flows can record the help center's videos
+(`recipe/help-center.md`).
+
 ## CI costs
 
 Native E2E in a private repository uses the free minutes quota quickly (about 35 minutes per
-run). Early on, running on every push helps find defects; later, once a night (if main
-changed) and on demand.
+run). Early on, running on every push helps find defects; later, a smoke set once a night (if
+main changed), the full regression in batches before each build, and on demand.
 
 On a small machine: full suite and build **one at a time**, at most 2 workers. Day to day,
 only tests affected by changed files.

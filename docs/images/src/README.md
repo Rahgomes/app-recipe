@@ -15,6 +15,8 @@ translating it is an edit plus one command. Needs `pip install playwright`, a Ch
 | `performance.gif` | `performance.html` | `python3 render_anim.py performance --width 1000 --colors 96 --fps 10` |
 | `subscriptions.gif` | `subscriptions.html` | `python3 render_anim.py subscriptions --width 1000 --colors 128 --fps 12` |
 | `measure.gif` | `measure.html` | `python3 render_anim.py measure --width 1000 --colors 128 --fps 12` |
+| `help-center.gif` | `help-center.html` | `python3 render_anim.py help-center --width 1000 --colors 128 --fps 12` |
+| `release.gif` | `release.html` | `python3 render_anim.py release --width 1000 --colors 128 --fps 12` |
 | `banner.png`, `stacks.png` | `header.html` | `python3 render_header.py` |
 | `flow.png` | `flow.html` | `./render.sh` |
 
