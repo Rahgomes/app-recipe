@@ -127,13 +127,40 @@ area, a path matches nothing, or a flow or video in the map does not exist. A ne
 cannot leave the radar of tests and help videos. Wire it into the over-the-air guard too, so every
 `--check` of `tools/ota-or-build.sh` also prints the impact.
 
+## 8. Action catalog: no action without a flow
+
+The impact map knows about files. It does not notice a new save button inside a screen that is
+already mapped. A small catalog closes that gap: one typed list of everything a person can do.
+
+| Field | Example |
+| --- | --- |
+| Name | `booking_create`, fixed, never shown to the person |
+| Starts at | Screen, sheet or dialog that opens it |
+| Completed by | The call that saves it (`POST /bookings`, a callable, a repository method) |
+| Who | Visitor, customer, admin |
+| Covered by | Flow file, or a named exception (real purchase, real push) |
+
+**The test that keeps it true** (unit level, under a second): it scans the code for every call that
+writes and every dialog or sheet with a fixed title, and fails when one is missing from the catalog;
+it also fails when the catalog cites something that no longer exists. Scan the folders, never a
+hand-written list: a list only confirms what someone remembered.
+
+- Start it when the app has real users or an admin area; with five journeys the coverage table is enough.
+- The first run usually finds forgotten dialogs and dead routes. Fix the catalog before writing flows.
+- The same names feed the product events (`recipe/analytics.md`, "Flow events"), so "is it tested?"
+  and "do people finish it?" are asked about the same thing.
+
+**Reading a red run**: before calling it a bug, open the log and find the cause written there. Server
+not up, connection refused and emulator gone are environment: rerun that batch and report it apart.
+The same test taking the environment down twice is a bug until proven otherwise.
+
 ## Where it fits in the recipe
 
 | Stage | Work |
 | --- | --- |
 | 8 | CI job with the flows input, APK cache and artifacts |
 | 9 | Base seed and test accounts with the first two journeys |
-| 10 | One flow per journey the batch touched, added to an area of the impact map; coverage table updated |
+| 10 | One flow per journey the batch touched, added to an area of the impact map; action catalog and coverage table updated |
 | 14 | Full regression in batches before the build that goes to review |
 | 12 | Impact map before every over-the-air update: minimum flows for urgent fixes |
 | 15 | Flows chosen by the impact map, on demand; flakes logged with their fix |

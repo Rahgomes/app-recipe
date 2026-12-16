@@ -65,6 +65,27 @@ precise location, or anything that identifies a person. User ID = the random acc
 union generated from (or kept beside) the plan. Screens never call the SDK directly, so a typo
 fails typecheck, and adding PostHog or Amplitude later is one file.
 
+### Flow events: where do people give up?
+
+Optional, for apps with many forms or an admin area. Instead of one event per button, five event
+names and the flow as a parameter, named as in the action catalog (`recipe/e2e-at-scale.md`,
+section 8). A new flow then needs no new event and no new report.
+
+| Event | When | Parameters besides `flow` |
+| --- | --- | --- |
+| `flow_start` | Screen or dialog opened | |
+| `flow_step` | Moved inside a multi-step flow (onboarding, guided tour) | `step` (fixed name or number) |
+| `flow_done` | The server accepted it | `seconds`, `wait_ms` |
+| `flow_error` | The server refused it | `status`, `code` |
+| `flow_abandoned` | Closed or left without finishing | `seconds`, `errors`, `step` |
+
+- **Count on the answer, not on the tap**, and wait about 1.5 s before counting an abandonment:
+  many flows navigate away as they succeed.
+- **Allow-list the parameters** in the one module that talks to the SDK. Routes go with `:id` in
+  place of the real one. A test asserts that nothing typed by the person leaves.
+- **An app killed by the system may never send `flow_abandoned`**: show starts next to completions.
+- First thing to read each week: flows with the highest `flow_error`, then the highest share abandoned.
+
 ## Definitions to write down (per app, in the plan)
 
 - **Active user**: what counts (opened the app, or did the core action).

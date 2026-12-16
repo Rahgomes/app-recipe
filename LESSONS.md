@@ -101,6 +101,9 @@ Details are in the indicated stage.
 - Written help drifted from the video → a test that the number of written steps equals the number of video steps. (10)
 - Same link in the list and the side menu failed in Playwright strict mode → scope to a region or `.first()` with a comment. (10)
 - axe timed out on a page with video → longer timeout for that test, not for the suite. (10)
+- A new dialog shipped with no flow and no event → a unit test scans the code and fails when an action is not in the catalog. (10)
+- Success was counted as abandonment because the screen changed first → wait about 1.5 s before counting it. (10)
+- A server that went down mid-run looked like 13 bugs → read the cause in the log and rerun that batch before reporting. (10)
 
 ## Device and build (stages 11 and 12)
 
