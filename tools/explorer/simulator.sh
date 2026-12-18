@@ -86,6 +86,9 @@ PY
     id="${u%%$'\t'*}"; name="${u#*$'\t'}"
     xcrun simctl boot "$id" 2>/dev/null || true
     xcrun simctl bootstatus "$id" -b >/dev/null
+    # The Simulator window keeps the display drawing; without it AXe refuses input (stale display)
+    open -a Simulator --args -CurrentDeviceUDID "$id" 2>/dev/null || true
+    sleep 5
     echo "$id" >"$STATE/udid"; echo "Booted: $name ($id) for persona $p" ;;
   install) xcrun simctl install "$(udid)" "$1"; echo "installed: $1" ;;
   setup)
