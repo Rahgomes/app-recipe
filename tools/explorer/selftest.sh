@@ -14,7 +14,8 @@ import collections, json, sys
 els = json.load(open(sys.argv[1]))
 count = collections.Counter(e["name"] for e in els)
 top = max((e["y2"] for e in els), default=1)
-ok = [e for e in els if e["name"] and count[e["name"]] == 1 and not e["field"] and e.get("control", True) and top * 0.25 < e["y1"] < top * 0.75]
+mid = lambda e: (e["y1"] + e["y2"]) / 2
+ok = [e for e in els if e["name"] and count[e["name"]] == 1 and not e["field"] and e.get("control", True) and top * 0.2 < mid(e) < top * 0.9]
 if not ok:
     sys.exit("no element to tap")
 e = ok[0]
@@ -26,7 +27,8 @@ PY
 "$E" out "$out/low-vision"
 "$E" relaunch
 "$E" shot
-read -r x y name <<<"$(pick)"
+picked="$(pick)" || { echo "FAIL: no element to tap"; exit 1; }
+read -r x y name <<<"$picked"
 echo "tapping \"$name\" at $x,$y"
 "$E" tap "$x" "$y"
 "$E" shot
