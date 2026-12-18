@@ -29,6 +29,14 @@ settle() { sleep "${SETTLE:-1.2}"; }
 trace() { python3 -I "$DIR/trace.py" log "$STATE" "$(output_folder)" "$@" || true; }
 size() { cat "$STATE/size" 2>/dev/null || echo "390 844"; }
 need_axe() { command -v axe >/dev/null || { echo "AXe missing: brew install cameroncooke/axe/axe" >&2; exit 1; }; }
+ax() {  # AXe input, retried: right after boot the input service can refuse the first commands
+  local i err
+  for i in 1 2 3 4; do
+    if err="$(axe "$@" --udid "$(udid)" 2>&1 >/dev/null)"; then return 0; fi
+    sleep $((i * 2))
+  done
+  echo "AXe: $err" >&2; return 1
+}
 persona() {  # persona.py ios <id> → shell variables
   device=phone text=large theme=light locale=en-US contrast=false reduce_motion=false hint=""
   while IFS='=' read -r k v; do
@@ -107,29 +115,29 @@ PY
     if ! xcrun simctl spawn "$(udid)" launchctl list 2>/dev/null | grep -q "$(bundle)"; then
       echo "WARNING: the app is no longer running (crash or closed)."; fi ;;
   elements) elements ;;
-  tap) need_axe; trace tap "$1" "$2"; axe tap -x "$1" -y "$2" --udid "$(udid)" >/dev/null; settle; echo ok ;;
+  tap) need_axe; trace tap "$1" "$2"; ax tap -x "$1" -y "$2"; settle; echo ok ;;
   swipe) need_axe; trace swipe "$1" "$2" "$3" "$4"
-    axe swipe --start-x "$1" --start-y "$2" --end-x "$3" --end-y "$4" --duration 0.4 --udid "$(udid)" >/dev/null; settle; echo ok ;;
+    ax swipe --start-x "$1" --start-y "$2" --end-x "$3" --end-y "$4" --duration 0.4; settle; echo ok ;;
   scroll)
     need_axe; read -r w h <<<"$(size)"; x=$((w / 2)); trace scroll "${1:-down}"
-    if [[ "${1:-down}" == "up" ]]; then axe swipe --start-x $x --start-y $((h * 3 / 10)) --end-x $x --end-y $((h * 7 / 10)) --duration 0.4 --udid "$(udid)" >/dev/null
-    else axe swipe --start-x $x --start-y $((h * 7 / 10)) --end-x $x --end-y $((h * 3 / 10)) --duration 0.4 --udid "$(udid)" >/dev/null; fi
+    if [[ "${1:-down}" == "up" ]]; then ax swipe --start-x $x --start-y $((h * 3 / 10)) --end-x $x --end-y $((h * 7 / 10)) --duration 0.4
+    else ax swipe --start-x $x --start-y $((h * 7 / 10)) --end-x $x --end-y $((h * 3 / 10)) --duration 0.4; fi
     settle; echo ok ;;
   type)
     # pasted, so accents survive and autocorrect cannot change it
     need_axe; trace type "$1"
-    if printf '%s' "$1" | xcrun simctl pbcopy "$(udid)" && axe key-combo --modifiers 227 --key 25 --udid "$(udid)" >/dev/null 2>&1; then :
-    else axe type "$1" --udid "$(udid)" >/dev/null; fi
+    if printf '%s' "$1" | xcrun simctl pbcopy "$(udid)" && ax key-combo --modifiers 227 --key 25; then :
+    else ax type "$1"; fi
     settle; echo "typed: check it on the next screenshot" ;;
   key)
     [[ "$1" == back ]] && exec "$0" back
     need_axe; trace key "$1"
-    case "$1" in enter) axe key 40 --udid "$(udid)" >/dev/null;; delete) axe key 42 --udid "$(udid)" >/dev/null;;
+    case "$1" in enter) ax key 40;; delete) ax key 42;;
       *) echo "unknown key: $1 (enter, delete, back)"; exit 1;; esac
     settle; echo ok ;;
   back) need_axe; read -r w h <<<"$(size)"; trace back
-    axe gesture swipe-from-left-edge --screen-width "$w" --screen-height "$h" --udid "$(udid)" >/dev/null; settle; echo ok ;;
-  background) need_axe; trace background; axe button home --udid "$(udid)" >/dev/null; sleep 2; launch; sleep 2; echo ok ;;
+    ax gesture swipe-from-left-edge --screen-width "$w" --screen-height "$h"; settle; echo ok ;;
+  background) need_axe; trace background; ax button home; sleep 2; launch; sleep 2; echo ok ;;
   network) echo "A simulator shares the Mac's network: run the offline persona on web or Android." ;;
   errors)
     since="$(cat "$STATE/errors-at" 2>/dev/null || echo $(( $(date +%s) - 300 )))"; now="$(date +%s)"

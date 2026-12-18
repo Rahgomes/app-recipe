@@ -63,7 +63,7 @@ for kind, label, value, f in found:
     extra = f' value "{value[:30]}"' if value and value != label else ""
     al = f"  [{', '.join(warnings)}]" if warnings else ""
     print(f'- {role} "{name}"{extra} @ {cx},{cy}{al}')
-    saved.append({"name": name, "field": field, "x1": x1, "y1": y1, "x2": x2, "y2": y2})
+    saved.append({"name": name, "field": field, "control": control, "x1": x1, "y1": y1, "x2": x2, "y2": y2})
 if not saved:
     print("(no elements on screen)")
 if len(sys.argv) > 1:
