@@ -54,7 +54,8 @@ for kind, label, value, f in found:
     field = "Field" in kind or kind == "TextArea"
     control = field or kind in CONTROLS
     role = "field" if field else ("button" if control else "text")
-    name = (label or value)[:60]
+    full = label or value
+    name = full[:60]
     warnings = []
     if control and not label:
         warnings.append("UNNAMED")
@@ -63,7 +64,7 @@ for kind, label, value, f in found:
     extra = f' value "{value[:30]}"' if value and value != label else ""
     al = f"  [{', '.join(warnings)}]" if warnings else ""
     print(f'- {role} "{name}"{extra} @ {cx},{cy}{al}')
-    saved.append({"name": name, "field": field, "control": control, "x1": x1, "y1": y1, "x2": x2, "y2": y2})
+    saved.append({"name": full, "field": field, "control": control, "x1": x1, "y1": y1, "x2": x2, "y2": y2})
 if not saved:
     print("(no elements on screen)")
 if len(sys.argv) > 1:

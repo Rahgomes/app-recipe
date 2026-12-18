@@ -44,7 +44,8 @@ for node in root.iter("node"):
     x1, y1, x2, y2 = map(int, m)
     if x2 <= x1 or y2 <= y1:
         continue
-    name = node_name(node)[:60]
+    full = node_name(node)
+    name = full[:60]
     role = "field" if editable else node.get("class", "").split(".")[-1] or "touchable"
     warnings = []
     if not name:
@@ -56,7 +57,7 @@ for node in root.iter("node"):
         warnings.append("disabled")
     al = f"  [{', '.join(warnings)}]" if warnings else ""
     print(f'- {role} "{name}" @ {(x1 + x2) // 2},{(y1 + y2) // 2}{al}')
-    saved.append({"name": name, "field": editable, "x1": x1, "y1": y1, "x2": x2, "y2": y2})
+    saved.append({"name": full, "field": editable, "x1": x1, "y1": y1, "x2": x2, "y2": y2})
     seen += 1
 if len(sys.argv) > 2:
     with open(sys.argv[2], "w") as f:
