@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Reads uiautomator XML (stdin) and lists touchable elements with centers and warnings.
 
-Usage: adb exec-out cat /sdcard/x.xml | python3 android_tree.py <density_dpi>
+Usage: adb exec-out cat /sdcard/x.xml | python3 android_tree.py <density_dpi> [elements.json]
+With a second argument it also writes the elements with their bounds (for trace.py).
 Warnings: UNNAMED (touchable without text or description) and TARGET smaller than 48 dp.
 """
+import json
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -30,6 +32,7 @@ def node_name(node):
 
 
 seen = 0
+saved = []
 for node in root.iter("node"):
     touchable = node.get("clickable") == "true" or node.get("long-clickable") == "true" or node.get("checkable") == "true"
     editable = node.get("class", "").endswith("EditText")
@@ -53,6 +56,10 @@ for node in root.iter("node"):
         warnings.append("disabled")
     al = f"  [{', '.join(warnings)}]" if warnings else ""
     print(f'- {role} "{name}" @ {(x1 + x2) // 2},{(y1 + y2) // 2}{al}')
+    saved.append({"name": name, "field": editable, "x1": x1, "y1": y1, "x2": x2, "y2": y2})
     seen += 1
+if len(sys.argv) > 2:
+    with open(sys.argv[2], "w") as f:
+        json.dump(saved, f, ensure_ascii=False)
 if not seen:
-    print("(node touchable elements on screen)")
+    print("(no touchable elements on screen)")

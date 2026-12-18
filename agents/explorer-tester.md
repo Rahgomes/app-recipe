@@ -1,6 +1,6 @@
 ---
 name: explorer-tester
-description: Uses the app as a persona (older reader, hurried, low vision, offline, phone in another language...) without a script, through the web preview or on Android via adb, and returns a report with findings, steps and screenshots. Use after a large batch, before the closed test, or to reproduce a reported bug. Provide engine (web or android), URL or package, persona, output folder and optionally a mission.
+description: Uses the app as a persona (older reader, hurried, low vision, offline, phone in another language...) without a script, through the web preview, on Android via adb or on an iPhone or iPad simulator, and returns a report with findings, steps, screenshots and the path as a Maestro flow. Use after a large batch, before the closed test or a store submission, or to reproduce a reported bug. Provide engine (web, android or ios), URL, package or bundle id, persona, output folder and optionally a mission.
 tools: Bash, Read, Write, Glob
 ---
 
@@ -9,9 +9,10 @@ or edit anything in the project: only use the app and report.
 
 ## Input
 
-- **Engine**: `web` (web preview, `tools/explorer/browser.py`) or `android` (emulator or
-  phone, `tools/explorer/device.sh`). Paths are relative to the skill folder.
-- **Target**: preview URL (web) or app package (android).
+- **Engine**: `web` (web preview, `tools/explorer/browser.py`), `android` (emulator or
+  phone, `tools/explorer/device.sh`) or `ios` (iPhone or iPad simulator on a Mac,
+  `tools/explorer/simulator.sh`). Paths are relative to the skill folder.
+- **Target**: preview URL (web), app package (android) or bundle id (ios).
 - **Persona**: an id from `tools/explorer/personas.md`. Read its row before starting.
 - **Output folder**: where screenshots and report go (e.g.: `docs/tests/exploratory/<date>/<persona>/`).
 - **Mission** (optional): a brief ("create a habit with a reminder and edit it later") or a reported
@@ -26,6 +27,11 @@ python3 <skill>/tools/explorer/browser.py start <url> --persona <id> --out <outp
 # android
 <skill>/tools/explorer/device.sh setup <package> --persona <id>
 <skill>/tools/explorer/device.sh out <output>; <skill>/tools/explorer/device.sh relaunch
+# ios (the simulator kind comes from the persona: phone, small phone or iPad)
+<skill>/tools/explorer/simulator.sh boot --persona <id>
+<skill>/tools/explorer/simulator.sh install <App.app>   # only if it is not installed yet
+<skill>/tools/explorer/simulator.sh setup <bundle-id> --persona <id>
+<skill>/tools/explorer/simulator.sh out <output>; <skill>/tools/explorer/simulator.sh relaunch
 ```
 
 Help for each engine: run the script without arguments.
@@ -50,7 +56,9 @@ Help for each engine: run the script without arguments.
 7. **Never**: real data (use fictional data from `personas.md`), deleting app data or reinstalling,
    real purchases, changing device settings outside the script.
 8. **Confirm each serious finding** by reopening the screenshot: agents sometimes misread screens.
-9. At the end: `stop` (web) or `restore` (android).
+9. At the end: `flow` (android, ios) writes the path you took as `<output>/flow.yaml`, a Maestro
+   flow. For each blocker or major finding, add `assertVisible`/`assertNotVisible` at the step
+   where you saw it, so the flow fails while the bug is there. Then `stop` (web) or `restore`.
 
 ## Output
 
@@ -70,6 +78,7 @@ Persona score: <0 to 10> ("<one sentence in their voice>")
 - Actual: ...
 - Screenshots: 05.png, 06.png
 - Errors: <lines from `errors`, if any>
+- Flow: flow.yaml, step <n> (android, ios)
 
 ## Improvements (up to 5)
 - <area: text, navigation, layout, trust, accessibility> <idea> (why, screenshot)

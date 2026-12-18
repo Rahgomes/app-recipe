@@ -1,0 +1,77 @@
+name: explorer-check
+# Checks the explorer tester engines on real devices: explores the system Settings app,
+# writes the path as a Maestro flow and replays it with Maestro.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["tools/explorer/**", ".github/workflows/explorer-check.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: explorer-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Syntax and personas
+        run: |
+          bash -n tools/explorer/device.sh tools/explorer/simulator.sh
+          python3 -m py_compile tools/explorer/*.py
+          python3 - <<'PY'
+          import json, re
+          ids = [p["id"] for p in json.load(open("tools/explorer/personas.json"))["personas"]]
+          doc = set(re.findall(r"^\| `([a-z-]+)` \|", open("tools/explorer/personas.md").read(), re.M))
+          assert len(ids) == len(set(ids)), "duplicate persona id"
+          assert set(ids) == doc, f"personas.md and personas.json differ: {set(ids) ^ doc}"
+          for p in json.load(open("tools/explorer/personas.json"))["personas"]:
+              assert {"web", "android", "ios"} <= p.keys(), p["id"]
+          print(len(ids), "personas ok")
+          PY
+
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Maestro
+        run: |
+          curl -fsSL "https://get.maestro.mobile.dev" -o /tmp/maestro.sh
+          bash /tmp/maestro.sh
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          script: bash tools/explorer/selftest.sh android com.android.settings out/android
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: explorer-android, path: out/android, retention-days: 7}
+
+  ios:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: AXe and Maestro
+        run: |
+          brew install cameroncooke/axe/axe
+          curl -fsSL "https://get.maestro.mobile.dev" -o /tmp/maestro.sh
+          bash /tmp/maestro.sh
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+      - name: Explore, record and replay
+        run: bash tools/explorer/selftest.sh ios com.apple.Preferences out/ios
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: explorer-ios, path: out/ios, retention-days: 7}

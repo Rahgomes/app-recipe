@@ -17,7 +17,10 @@ record the decision.
 1. **Production build** pointing to the production environment (check the project and package in
    the public config and on first boot). Play-managed signing; the Play key's SHA-256
    goes into Google login and `assetlinks.json`.
-2. **targetSdk** at the minimum required by Play (check the final manifest).
+2. **targetSdk** at the minimum required by Play (check the final manifest), and native libraries
+   aligned to **16 KB memory pages**, required for apps targeting Android 15 and up (current Expo and
+   React Native already are; an old native library is the usual culprit: Android Studio's APK
+   Analyzer flags it).
 3. **Test the release binary**, not just dev: R8 (code shrinking) can break only the
    release.
 4. **Package permissions**: list the AAB manifest before the first submission. A gallery library
@@ -27,13 +30,20 @@ record the decision.
    real app with fictional data (keywords, screenshots that convert and what stores reject:
    `recipe/store-listing.md`), published privacy policy, terms,
    **account deletion web link**, Data Safety, content rating, "Contains ads".
-6. **Submission**: `eas submit -p android` or Play API with a service account. An unpublished app
+6. **Account declarations** before the first submission: on a personal account that earns money,
+   Play can show your address on the store page, and the EU trader status decides whether the app
+   is distributed in the EU (`recipe/subscriptions.md`). Decide personal or organization account
+   when you create it.
+7. **Submission**: `eas submit -p android` or Play API with a service account. An unpublished app
    is a "draft": the API only accepts the version as a draft, and submission for review happens in the Console.
-7. **Closed test** (personal account): **12 testers opted in continuously for 14 days**.
+8. **Closed test** (personal account): **12 testers opted in continuously for 14 days**.
    Recruit 15 or more for a buffer. Start **as soon as the vertical slice produces a stable build**,
    alongside batches: it is the launch's critical path.
-8. **Request production access** in the Console (questionnaire about the test; allow days for evaluation).
-9. **Staged rollout**: 5% → 20% → 50% → 100%, checking Crashlytics at each step.
+9. **Request production access** in the Console (questionnaire about the test; allow days for evaluation).
+10. **Managed publishing on before sending production for review**: the approved release waits as
+   "Ready to publish" and goes live with one click on the day you choose (on iOS, manual release
+   does the same). Do not change the listing or countries while it waits: that is a new review.
+11. **Staged rollout**: 5% → 20% → 50% → 100%, checking Crashlytics at each step.
 
 ## Data Safety: collection inventory
 
@@ -79,7 +89,8 @@ It caught a keyword repeating the name (wasted bytes).
   (reviewers buy in sandbox).
 - **Reviewer package**: demo account with realistic data, notes explaining non-obvious features,
   purchases and any running A/B test, a short video when a flow depends on hardware or an external
-  service; backend up during review.
+  service; backend up during review. Check each review account the day before submitting: a
+  courtesy plan that expired or an account with no data shows the reviewer an empty app.
 - Do not pull a submission for a small improvement: pulling restarts review, and on Play changes
   sent during review can send the app to the back of the queue. Leave about 3 weeks between the first
   submission and an announced launch date.
@@ -87,6 +98,17 @@ It caught a keyword repeating the name (wasted bytes).
   word in the description has triggered legal notices), and register your own name and icon in the
   countries where you sell.
 - iOS screens exist from stage 6 if you generated both platforms; the code is the same.
+
+## Launch day on both stores
+
+Both releases approved and waiting (managed publishing on Play, manual release on iOS):
+
+1. Publish on Play first (it can take hours to show up), then release on iOS.
+2. Turn off the public TestFlight link and remove external testers; remove Play license testers.
+3. End test courtesies and plans, except the review accounts. Delete test accounts only from a
+   list the owner approved, after a backup.
+4. On real phones, open every store link the app and the site have: rate button, share or invite
+   link, update notice, store badges. The iOS links only work once the app is live.
 
 ## Minimum site (almost required)
 

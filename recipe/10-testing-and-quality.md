@@ -63,20 +63,34 @@ SVG, large fonts). Record it as **pending device testing**, never as approved.
 ## Exploratory testing by agents (unscripted)
 
 The tests above prove what someone thought to test. The `explorer-tester` subagent uses the app
-as a **persona** (a senior with large fonts, someone in a hurry using dark mode, offline, a phone in English,
-someone who denies permissions) and finds what nobody wrote down: clipped text, a button under the keyboard, missing
-translations, a blocking step, an error that disappears from the screen.
+as a **persona** (20 of them: largest text, small phone, iPad, right to left, offline, someone who
+types the wrong thing, someone who comes back days later, a buyer, a screen reader user...) and finds
+what nobody wrote down: clipped text, a button under the keyboard, missing translations, a blocking
+step, an error that disappears from the screen.
 
 | Engine | Where it runs | Good for | Does not prove |
 | --- | --- | --- | --- |
 | `web` (`tools/explorer/browser.py`) | Any machine, on the web preview | Flow, text, empty and error states, dark mode, small screen, offline | Native: system font, permissions, background |
 | `android` (`tools/explorer/device.sh`) | Emulator or phone through adb (requires KVM or your PC) | All of the above + font scales 1.3 and 2.0, app language, permissions, system back | iOS |
+| `ios` (`tools/explorer/simulator.sh`) | iPhone or iPad simulator on a Mac, or a macOS CI runner | Dynamic Type up to the largest size, iPad layout, notch and home bar, contrast, reduce motion, app language | Offline (the simulator shares the Mac's network) |
 
 When: after a large batch, **before the closed test** (stage 14) and to reproduce a reported
 bug. Run 3 to 5 personas in parallel (one subagent per persona, each with its own output
-folder), chosen for what the batch changed (`tools/explorer/personas.md`). With the web engine, one
-browser at a time per machine: run personas sequentially or set a different `EXPLORER_STATE`
-for each.
+folder), chosen for what the batch changed (`tools/explorer/personas.md` has a table). Before a
+store submission, run a round on **each platform**: Android and iOS break in different places.
+Each persona's settings for the three engines live in one file (`personas.json`), so the same persona
+means the same person everywhere. With the web engine, one browser at a time per machine: run
+personas sequentially or set a different `EXPLORER_STATE` for each.
+
+**Every bug becomes a flow.** The Android and iOS engines keep the path the agent took, each tap
+with the name of the element under the finger, and `flow` writes it as a Maestro flow. Add an
+assertion where the bug showed up and put the flow in the E2E suite: it fails while the bug is there
+and passes once it is fixed. `tools/explorer/selftest.sh` checks the engines on a real emulator and
+simulator (the repository runs it in CI).
+
+**Two versions, same personas.** Before a release, run the same personas on the current store
+version and on the candidate, and compare the reports side by side: new findings are regressions,
+findings that vanished are fixes to confirm.
 
 Then the orchestrator combines the reports: groups identical findings (counting how many personas
 hit them), checks screenshots of severe issues and turns them into B## entries in the backlog. A finding becomes a

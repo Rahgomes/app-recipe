@@ -20,7 +20,7 @@ act step by step. The persona defines viewport, language, theme, touch and netwo
   browser.py errors               # console, page and network errors, tagged with the triggering action
   browser.py stop
 
-Web personas: see personas.md (large system fonts are only available in the Android engine).
+Web personas: personas.json (system text sizes are only available in the Android and iOS engines).
 Requires: pip install playwright && playwright install chromium (or CHROMIUM_PATH on 'start';
 the browser process inherits the value). Responses include action number and network state.
 """
@@ -35,17 +35,10 @@ from pathlib import Path
 
 STATE = Path(os.environ.get("EXPLORER_STATE", Path.home() / ".cache" / "explorer-web.json"))
 
-PERSONAS = {
-    # id: viewport, language, theme, slow network
-    "senior-reader": {"w": 360, "h": 740, "idioma": "pt-BR", "tema": "light"},
-    "in-a-hurry": {"w": 393, "h": 852, "idioma": "pt-BR", "tema": "dark"},
-    "low-vision": {"w": 360, "h": 740, "idioma": "pt-BR", "tema": "light", "zoom": 1.5},
-    "budget-phone": {"w": 360, "h": 640, "idioma": "pt-BR", "tema": "light", "lenta": True},
-    "tablet": {"w": 800, "h": 1280, "idioma": "pt-BR", "tema": "light"},
-    "offline": {"w": 393, "h": 852, "idioma": "pt-BR", "tema": "light"},
-    "other-language": {"w": 393, "h": 852, "idioma": "en-US", "tema": "dark"},
-    "skeptic": {"w": 393, "h": 852, "idioma": "pt-BR", "tema": "light"},
-}
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from persona import all_personas, settings  # noqa: E402  (personas.json, shared by every engine)
+
+PERSONAS = {p["id"]: settings("web", p["id"]) for p in all_personas()}
 
 JS_ELEMENTS = r"""
 () => {
@@ -95,7 +88,8 @@ def serve(url, persona_id, folder):
     exe = os.environ.get("CHROMIUM_PATH")
     browser = pw.chromium.launch(executable_path=exe) if exe else pw.chromium.launch()
     ctx = browser.new_context(viewport={"width": p["w"], "height": p["h"]}, device_scale_factor=2, is_mobile=True,
-                          has_touch=True, locale=p["idioma"], color_scheme=p["tema"],
+                          has_touch=True, locale=p["locale"], color_scheme=p["theme"],
+                          reduced_motion="reduce" if p.get("reduced_motion") else "no-preference",
                           timezone_id=os.environ.get("EXPLORER_TZ", "America/Sao_Paulo"))
     ctx.add_init_script(f"({JS_HOOK})()")
     pg = ctx.new_page()
@@ -103,10 +97,14 @@ def serve(url, persona_id, folder):
     pg.on("pageerror", lambda e: network_errors.append(f"page: {e}"))
     pg.on("requestfailed", lambda r: network_errors.append(f"network: {r.method} {r.url[:120]} {r.failure}"))
     pg.on("response", lambda r: r.status >= 500 and network_errors.append(f"server {r.status}: {r.url[:120]}"))
-    if p.get("lenta"):
-        cdp = ctx.new_cdp_session(pg)
+    cdp = ctx.new_cdp_session(pg)
+    if p.get("slow"):
         cdp.send("Network.emulateNetworkConditions",
                  {"offline": False, "latency": 400, "downloadThroughput": 50_000, "uploadThroughput": 20_000})
+    if p.get("vision"):  # screenshots show the colors as this person sees them
+        cdp.send("Emulation.setEmulatedVisionDeficiency", {"type": p["vision"]})
+    if p.get("contrast"):
+        cdp.send("Emulation.setEmulatedMedia", {"features": [{"name": "prefers-contrast", "value": "more"}]})
     pg.goto(url, wait_until="domcontentloaded")
     state = {"n": 0, "acoes": 0, "offline": False, "erros": []}
 

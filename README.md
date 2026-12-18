@@ -164,14 +164,16 @@ each store ranks apps (ASO) and what gets rejected. Tool:
 
 ### An agent that uses your app like a real person
 
-`explorer-tester` drives the web preview (Playwright) or an Android device (adb) as a persona: a
-senior with large fonts, someone in a hurry in dark mode, a user who loses the network mid-save, a
-phone in another language. No scripts to write; it reports findings with steps and screenshots.
+`explorer-tester` drives the web preview (Playwright), an Android device (adb) or an iPhone or iPad
+simulator as one of 20 personas: a senior with large fonts, someone in a hurry in dark mode, a user who
+loses the network mid-save, a phone in Arabic, someone who types the wrong thing on purpose. No scripts
+to write; it reports findings with steps and screenshots, and the path it took becomes a Maestro flow
+that keeps the bug fixed.
 
 ![Explorer tester: a persona drives the sample app, logs each action and files findings with screenshots](docs/images/explorer.gif)
 
 In our own test against a sample app with six planted bugs, one persona run found five of them plus
-two we had not planted. Personas and engines: [tools/explorer/](tools/explorer/personas.md).
+two we had not planted. Personas and engines (web, Android, iOS): [tools/explorer/](tools/explorer/personas.md).
 
 ### Over the air or a new build, decided by a script
 

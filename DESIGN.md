@@ -86,7 +86,7 @@ briefing, journal, event plan, release checklist, impact map.
 - `js-only-check.mjs`: proves a newly added package ships no native code, so it can go OTA.
 - `impact-map.mjs`: from the diff, which E2E flows to run (minimum and full) and which help videos to redo.
 - `store-listing/`: store screenshots (App Store and Google Play) generated from real app screenshots.
-- `explorer/`: personas and the driver used by the `explorer-tester` subagent.
+- `explorer/`: personas (`personas.json`), the web, Android and iOS engines, the path-to-Maestro converter and the engine self-test used by the `explorer-tester` subagent.
 - `check-secrets.sh`: scans the kit (or your project) before sharing.
 - `new-app-docs.sh`: creates the app's `docs/` folder with the templates.
 - The repo is the source for sharing; local notes live in an untracked `LOCAL.md`.
