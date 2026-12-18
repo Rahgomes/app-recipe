@@ -29,13 +29,15 @@ settle() { sleep "${SETTLE:-1.2}"; }
 trace() { python3 -I "$DIR/trace.py" log "$STATE" "$(output_folder)" "$@" || true; }
 size() { cat "$STATE/size" 2>/dev/null || echo "390 844"; }
 need_axe() { command -v axe >/dev/null || { echo "AXe missing: brew install cameroncooke/axe/axe" >&2; exit 1; }; }
-ax() {  # AXe input, retried: right after boot the input service can refuse the first commands
-  local i err
-  for i in 1 2 3 4; do
-    if err="$(axe "$@" --udid "$(udid)" 2>&1 >/dev/null)"; then return 0; fi
-    sleep $((i * 2))
+ax() {  # AXe input, retried: right after boot the input service can refuse commands for a while
+  local i out
+  for i in 1 2 3 4 5 6; do
+    if out="$(axe "$@" --udid "$(udid)" 2>&1)"; then return 0; fi
+    [[ $i -lt 6 ]] && sleep $((i * 3))
   done
-  echo "AXe: $err" >&2; return 1
+  echo "AXe refused after 6 tries: $out" >&2
+  axe "$@" --udid "$(udid)" --verbose >&2 2>&1 || true
+  return 1
 }
 persona() {  # persona.py ios <id> → shell variables
   device=phone text=large theme=light locale=en-US contrast=false reduce_motion=false hint=""

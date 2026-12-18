@@ -29,11 +29,16 @@ settle() { sleep "${SETTLE:-1.2}"; }
 trace() { python3 -I "$DIR/trace.py" log "$STATE" "$(output_folder)" "$@" || true; }
 
 elements() {
-  a shell uiautomator dump /sdcard/explorer.xml >/dev/null 2>&1 || { echo "(uiautomator did not respond; try again)"; return; }
+  local i
+  for i in 1 2 3; do  # the dump can come back empty while a screen is still opening
+    a shell uiautomator dump /sdcard/explorer.xml >/dev/null 2>&1 && a exec-out cat /sdcard/explorer.xml | grep -q "<hierarchy" && break
+    [[ $i -eq 3 ]] && { echo "(uiautomator did not respond; try again)"; return; }
+    sleep 2
+  done
   local density w h
   density="$(a shell wm density | grep -o '[0-9]*' | tail -1)"
   read -r w h <<<"$(a shell wm size | grep -o '[0-9]*x[0-9]*' | tail -1 | tr x ' ')"
-  a exec-out cat /sdcard/explorer.xml | python3 -I "$DIR/android_tree.py" "${density:-420}" "$STATE/elements.json"
+  a exec-out cat /sdcard/explorer.xml | python3 -I "$DIR/android_tree.py" "${density:-420}" "$STATE/elements.json" || true
   python3 -I "$DIR/trace.py" screen "$STATE" "$w" "$h" <"$STATE/elements.json" || true
 }
 

@@ -6,7 +6,8 @@ set -euo pipefail
 platform="$1" app="$2" out="$(mkdir -p "$3" && cd "$3" && pwd)"
 DIR="$(cd "$(dirname "$0")" && pwd)"
 export EXPLORER_STATE_ADB="$out/.state" EXPLORER_STATE_SIM="$out/.state" SETTLE=2
-if [[ "$platform" == android ]]; then E="$DIR/device.sh"; else E="$DIR/simulator.sh"; "$E" boot --persona low-vision; fi
+if [[ "$platform" == android ]]; then E="$DIR/device.sh"
+else E="$DIR/simulator.sh"; "$E" boot --persona low-vision; axe doctor --udid "$(cat "$out/.state/udid")" || true; fi
 
 pick() {  # a named, non-field element in the middle of the screen, shown only once
   python3 -I - "$out/.state/elements.json" <<'PY'
